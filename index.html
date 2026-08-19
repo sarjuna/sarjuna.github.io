@@ -247,7 +247,7 @@
     background: var(--navy-light);
     padding: 2rem 6rem;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 0;
     border-bottom: 3px solid var(--gold);
   }
@@ -255,9 +255,11 @@
   .role-item {
     padding: 1.5rem 1.5rem;
     border-right: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
   }
 
-  .role-item:last-child { border-right: none; }
+  .role-item:nth-child(3n) { border-right: none; }
+  .role-item:nth-last-child(-n+3) { border-bottom: none; }
 
   .role-org {
     font-size: 0.7rem;
@@ -731,7 +733,9 @@
     <p class="hero-eyebrow">Entrepreneur · Researcher · Innovator</p>
     <h1 class="hero-name">Dr Arjuna<br><span>Sathiaseelan</span></h1>
     <div class="hero-title">
+      <strong>Professor of Practice, IIIT Dharwad</strong>
       <strong>CEO &amp; Co-Founder, Flipped.ai</strong>
+      <strong>Co-Founder, Maargin AI</strong>
       <strong>Co-lead, Space Economy Initiative, Cambridge Judge Business School</strong>
       <strong>Technical Lead, Frugal AI Hub, Cambridge Judge Business School</strong>
       <strong>Founder, Saving Voices Initiative</strong>
@@ -751,8 +755,16 @@
 
 <div class="roles-strip">
   <div class="role-item">
+    <div class="role-org">IIIT Dharwad, India</div>
+    <div class="role-title">Professor of Practice</div>
+  </div>
+  <div class="role-item">
     <div class="role-org">Flipped.ai</div>
     <div class="role-title">CEO &amp; Co-Founder</div>
+  </div>
+  <div class="role-item">
+    <div class="role-org">Maargin AI</div>
+    <div class="role-title">Co-Founder</div>
   </div>
   <div class="role-item">
     <div class="role-org">Cambridge Judge Business School</div>
@@ -778,7 +790,8 @@
     <div class="about-body">
       <p>Dr. Arjuna Sathiaseelan is a computer scientist, social entrepreneur and humanitarian technologist whose career has been defined by a single, consistent mission: ensuring that the internet and the opportunities it confers are accessible to every person on earth, regardless of geography, income or language.</p>
       <p>At Cambridge Judge Business School, he co-leads the Space Economy Initiative, advancing affordable, inclusive and sustainable access to space, and serves as Technical Lead of the Frugal AI Hub, championing technologies that are lean, local and low-cost for communities in resource-constrained environments.</p>
-      <p>As CEO and Co-Founder of GAIUS Networks / Flipped.ai, a NYU spinout, Arjuna has built an AI-powered talent intelligence platform trusted by enterprises worldwide. He is also the Founder of the Saving Voices Initiative, applying open-source frugal AI to preserve endangered languages at risk of disappearing within a generation.</p>
+      <p>As CEO and Co-Founder of GAIUS Networks / Flipped.ai, a NYU spinout, Arjuna has built an AI-powered talent intelligence platform trusted by enterprises worldwide. He is also Co-Founder of Maargin AI, a deep-tech startup building an orchestration layer for distributed AI inference across satellite constellations, and Founder of the Saving Voices Initiative, applying open-source frugal AI to preserve endangered languages at risk of disappearing within a generation.</p>
+      <p>He also serves as Professor of Practice at the Indian Institute of Information Technology, Dharwad, India, where he leads research on frugal innovation in technology.</p>
       <p>A recognised voice on global connectivity, he founded and chaired the IRTF Global Access to the Internet for All (GAIA) research group, influencing internet standardisation to be more inclusive and connecting over one million marginalised users to the internet through community network initiatives worldwide. His membership of the Internet Research Steering Group at the IETF placed him at the highest levels of global internet governance.</p>
       <p>Arjuna holds a PhD in Networking from King's College London (2005), an MSc in Computing and Internet Systems from King's College London (2001), and a Bachelor's in Computer Science and Engineering from NIT Trichy, India (2000).</p>
       <p>He was awarded the prestigious King's Distinguished Alumni International Impact Award (2026) and the Distinguished Alumni Achiever Award from NIT Trichy (2016).</p>
@@ -840,6 +853,12 @@
       <div class="venture-role">CEO &amp; Co-Founder · NYU Spinout</div>
       <p class="venture-desc">An AI-powered talent intelligence platform helping 300+ enterprises worldwide build, upskill and retain their workforce. Flipped.ai combines a proprietary course library with advanced AI to match talent with opportunity at scale.</p>
       <a href="https://www.flipped.ai" class="venture-link" target="_blank">Visit flipped.ai →</a>
+    </div>
+    <div class="venture-card teal-top">
+      <div class="venture-name">Maargin AI</div>
+      <div class="venture-role">Co-Founder · Deep-Tech Startup</div>
+      <p class="venture-desc">A UK-based deep-tech startup building AI Fabric Weaver, an orchestration layer for distributed AI inference across satellite constellations, bringing frugal innovation principles to the space economy and edge AI.</p>
+      <a href="https://www.maargin.ai" class="venture-link" target="_blank">Visit maargin.ai →</a>
     </div>
     <div class="venture-card gold-top">
       <div class="venture-name">Space Economy Initiative</div>
