@@ -740,6 +740,7 @@
 .talk-card { background: var(--white); border-top: 3px solid var(--gold); padding: 1.75rem; display: flex; flex-direction: column; align-items: flex-start; }
 .talk-card .pub-card-venue { margin-bottom: 1.25rem; }
 .talk-link { margin-top: auto; padding: 0.7rem 1.5rem; }
+@media (max-width: 960px) { .talk-cards { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .talks { padding: 4rem 2rem; } .talk-cards { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -901,23 +902,35 @@
 
 
 
-<section class="talks" id="presentations">
-  <p class="section-label">Presentations</p>
-  <h2 class="section-heading">Recent presentations</h2>
+<section class="talks" id="talks">
+  <p class="section-label">Talks</p>
+  <h2 class="section-heading">Selected talks</h2>
   <div class="divider"></div>
-  <p class="pubs-intro">Recent talks on space governance and frugal innovation.</p>
+  <p class="pubs-intro">Invited talks on space governance, frugal innovation and universal internet access.</p>
   <div class="talk-cards">
     <article class="talk-card">
       <p class="pub-card-meta">ESA Brussels Office · 30 Nov to 1 Dec 2026</p>
       <h3 class="pub-card-title">Crowded Orbits, Fading Skies: Anticipatory Governance for Satellite Mega-Constellations</h3>
       <p class="pub-card-venue">The Future of Space Policy workshop, European Space Agency</p>
-      <a class="btn-dark talk-link" href="https://www.sarjuna.org/spaceeconomy/esa.html" target="_blank" rel="noopener">View presentation</a>
+      <a class="btn-dark talk-link" href="https://www.sarjuna.org/spaceeconomy/esa.html" target="_blank" rel="noopener">View talk</a>
     </article>
     <article class="talk-card">
       <p class="pub-card-meta">King's College London · December 2026</p>
       <h3 class="pub-card-title">Democratising the Frontier</h3>
       <p class="pub-card-venue">Talk at King's College London on GAIUS, Frugal Voice and Saving Voices, and Maargin.</p>
-      <a class="btn-dark talk-link" href="https://www.sarjuna.org/spaceeconomy/kcl.html" target="_blank" rel="noopener">View presentation</a>
+      <a class="btn-dark talk-link" href="https://www.sarjuna.org/spaceeconomy/kcl.html" target="_blank" rel="noopener">View talk</a>
+    </article>
+    <article class="talk-card">
+      <p class="pub-card-meta">The IET · 2026</p>
+      <h3 class="pub-card-title">Frugal AI: Building Sustainable and Accessible AI Solutions</h3>
+      <p class="pub-card-venue">Talk to the Institution of Engineering and Technology (IET) on affordable, open and sustainable AI.</p>
+      <a class="btn-dark talk-link" href="Frugal-AI-IET-2026.pdf" target="_blank" rel="noopener">View talk</a>
+    </article>
+    <article class="talk-card">
+      <p class="pub-card-meta">Harvard University · November 2017</p>
+      <h3 class="pub-card-title">An Internet for the Masses, by the Masses</h3>
+      <p class="pub-card-venue">Center for Research on Computation and Society (CRCS), Harvard John A. Paulson School of Engineering and Applied Sciences.</p>
+      <a class="btn-dark talk-link" href="https://crcs.seas.harvard.edu/event/arjuna-sathiaseelan-internet-masses-masses" target="_blank" rel="noopener">View talk</a>
     </article>
   </div>
 </section>
