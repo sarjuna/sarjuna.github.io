@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publications | Dr Arjuna Sathiaseelan</title>
+<meta name="description" content="Publications by Dr Arjuna Sathiaseelan: journal articles, conference and workshop papers, internet standards, reports and working papers on universal internet access, community networks, satellite networking, frugal AI and the space economy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1e36;
+    --navy-mid: #1a2f4e;
+    --navy-light: #243a5e;
+    --gold: #c9973a;
+    --gold-light: #e8b86a;
+    --gold-dark: #7a5614;
+    --cream: #f9f5ee;
+    --cream-dark: #ede8de;
+    --line: #ddd5c4;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a5568;
+    --text-light: #5f6b7c;
+    --white: #ffffff;
+    --nav-h: 64px;
+  }
+
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  /* NAV (matches the main site) */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(15, 30, 54, 0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-h);
+    border-bottom: 1px solid rgba(201, 151, 58, 0.25);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a[aria-current="page"] { color: var(--gold-light); }
+
+  /* HEADER */
+  .page-head {
+    background: var(--navy);
+    padding: calc(var(--nav-h) + 4.5rem) 6rem 4rem;
+    border-bottom: 3px solid var(--gold);
+  }
+  .page-head-inner { max-width: 1000px; margin: 0 auto; }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: var(--white);
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+  }
+  .page-title span { color: var(--gold-light); }
+
+  .page-intro {
+    font-size: 1.02rem;
+    color: rgba(255,255,255,0.68);
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 640px;
+  }
+
+  /* CONTROLS */
+  .controls {
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 40;
+  }
+  .controls-inner { max-width: 1000px; margin: 0 auto; padding: 1.1rem 0 1rem; }
+
+  .search {
+    width: 100%;
+    height: 46px;
+    padding: 0 1rem;
+    font: inherit;
+    font-size: 0.98rem;
+    color: var(--text-dark);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+  .search::placeholder { color: var(--text-light); }
+  .search:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: var(--gold); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; align-items: center; }
+
+  .chip {
+    font: inherit;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.95rem;
+    background: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .chip:hover { border-color: var(--navy); }
+  .chip[aria-pressed="true"] { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+  .chip-award { margin-left: auto; border-color: var(--gold); color: var(--gold-dark); }
+  .chip-award:hover { border-color: var(--gold-dark); }
+  .chip-award[aria-pressed="true"] { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+  .status { font-size: 0.85rem; color: var(--text-light); min-height: 1.3rem; margin-top: 0.6rem; }
+
+  /* LISTS */
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 1rem 0 5rem; }
+
+  .pub-section { padding-top: 3.25rem; scroll-margin-top: 150px; }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    color: var(--navy);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .divider { width: 56px; height: 3px; background: var(--gold); margin-bottom: 1.25rem; }
+  .section-note { font-size: 0.95rem; color: var(--text-light); margin-bottom: 1.25rem; }
+
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 0.5rem 0 1.5rem; }
+  .role { background: var(--white); border-top: 3px solid var(--gold); padding: 1.25rem 1.4rem; }
+  .role-label { display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dark); font-weight: 500; margin-bottom: 0.4rem; }
+  .role p { font-family: 'Playfair Display', serif; color: var(--navy); font-weight: 500; font-size: 1.02rem; line-height: 1.4; }
+  .role-years { display: block; margin-top: 0.5rem; font-size: 0.82rem; color: var(--text-light); }
+
+  .pub-list { list-style: none; border-bottom: 1px solid var(--line); }
+
+  .pub {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.15rem 0.75rem 1.15rem 0;
+    border-top: 1px solid var(--line);
+    transition: background 0.15s;
+  }
+  .pub:hover { background: rgba(255,255,255,0.7); }
+
+  .pub-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--gold-dark);
+    padding-top: 0.2rem;
+  }
+
+  .pub-title { font-size: 1.02rem; font-weight: 500; color: var(--navy); line-height: 1.45; }
+  .pub-cite { font-size: 0.9rem; color: var(--text-mid); margin-top: 0.3rem; line-height: 1.65; overflow-wrap: anywhere; }
+  .pub-cite strong { font-weight: 500; color: var(--text-dark); }
+  .pub-cite a { color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gold); }
+  .pub-cite a:hover { color: var(--gold-dark); }
+
+  .badge {
+    display: inline-block;
+    margin-top: 0.55rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--gold-dark);
+    background: rgba(201, 151, 58, 0.16);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .empty { padding: 4rem 0; text-align: center; color: var(--text-mid); }
+
+  /* FOOTER */
+  footer {
+    background: #090f1c;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  /* RESPONSIVE */
+  .gutter { padding-left: 6rem; padding-right: 6rem; }
+
+  @media (max-width: 1100px) {
+    .page-head { padding-left: 3rem; padding-right: 3rem; }
+    .gutter { padding-left: 3rem; padding-right: 3rem; }
+  }
+
+  @media (max-width: 760px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { gap: 1.1rem; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.05em; }
+    .nav-logo { display: none; }
+    nav { justify-content: center; }
+    .page-head { padding: calc(var(--nav-h) + 3rem) 1.25rem 2.5rem; }
+    .gutter { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .controls { position: static; }
+    .chip-award { margin-left: 0; }
+    .pub { grid-template-columns: 1fr; gap: 0.2rem; padding-right: 0; }
+    .pub-year { padding-top: 0; }
+  }
+
+  @media print {
+    nav, .controls, footer { display: none; }
+    .page-head { padding-top: 2rem; background: none; border-bottom: 1px solid #000; }
+    .page-title, .page-intro { color: #000; }
+    .pub:hover { background: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="nav-logo" href="arjuna-sathiaseelan.html">Dr Arjuna Sathiaseelan</a>
+  <ul class="nav-links">
+    <li><a href="arjuna-sathiaseelan.html#about">About</a></li>
+    <li><a href="arjuna-sathiaseelan.html#ventures">Ventures</a></li>
+    <li><a href="publications.html" aria-current="page">Publications</a></li>
+    <li><a href="arjuna-sathiaseelan.html#awards">Awards</a></li>
+    <li><a href="https://www.linkedin.com/in/arjuna-sathiaseelan-00583616/" target="_blank" rel="noopener" style="color: var(--gold-light);">LinkedIn</a></li>
+  </ul>
+</nav>
+
+<header class="page-head">
+  <div class="page-head-inner">
+    <p class="eyebrow">Research</p>
+    <h1 class="page-title">Publications</h1>
+    <p class="page-intro">Research on universal internet access, community networks, satellite networking and internet standards, and more recently frugal AI and the space economy. Entries are listed newest first within each type.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="gutter">
+    <div class="controls-inner">
+      <label class="sr-only" for="q">Search publications</label>
+      <input class="search" id="q" type="search" placeholder="Search by title, author, venue or year" autocomplete="off">
+      <div class="chips" role="group" aria-label="Filter by type">
+      <button type="button" class="chip" data-type="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-type="working" aria-pressed="false">Working papers</button>
+      <button type="button" class="chip" data-type="journal" aria-pressed="false">Journals</button>
+      <button type="button" class="chip" data-type="conference" aria-pressed="false">Conferences</button>
+      <button type="button" class="chip" data-type="standard" aria-pressed="false">Standards</button>
+      <button type="button" class="chip" data-type="workshop" aria-pressed="false">Workshops</button>
+      <button type="button" class="chip" data-type="poster" aria-pressed="false">Posters</button>
+      <button type="button" class="chip" data-type="whitepaper" aria-pressed="false">Reports</button>
+      <button type="button" class="chip" data-type="other" aria-pressed="false">Other</button>
+      <button type="button" class="chip chip-award" id="award-toggle" aria-pressed="false">Best paper awards</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<main class="gutter">
+  <div class="wrap">
+<section class="pub-section" id="working" data-type="working">
+  <h2 class="section-heading">Working papers</h2>
+  <div class="divider"></div>
+  <p class="section-note">Manuscripts in preparation.</p>
+  
+  <ol class="pub-list">
+<li class="pub" data-search="breaking the bottleneck: frugal satellite design and the politics of launch market concentration a. sathiaseelan and j. prabhu, space economy initiative, centre for india and global business, cambridge judge business school. 2026 working papers">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Breaking the bottleneck: frugal satellite design and the politics of launch market concentration</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and J. Prabhu, Space Economy Initiative, Centre for India and Global Business, Cambridge Judge Business School.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="crowded orbits, fading skies: a policy framework for satellite mega-constellations. a technical policy brief for fcc and international regulators a. sathiaseelan, space economy initiative, centre for india and global business, cambridge judge business school. 2026 working papers">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Crowded orbits, fading skies: a policy framework for satellite mega-constellations. A technical policy brief for FCC and international regulators</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, Space Economy Initiative, Centre for India and Global Business, Cambridge Judge Business School.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="the $1.8 trillion question: inside the economics of spacex a. sathiaseelan, space economy initiative, centre for india and global business, cambridge judge business school. 2026 working papers">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">The $1.8 trillion question: inside the economics of SpaceX</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, Space Economy Initiative, Centre for India and Global Business, Cambridge Judge Business School.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="frugal voice: offline community-governed speech models for the soliga tribe in karnataka a. sathiaseelan, s. belur, n. sathiaseelan, p. bannulmath, s. saumya, s. maralappanavar, deepak k t, s r mahadeva prasanna. 2026 working papers">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Frugal Voice: Offline Community-Governed Speech Models for the Soliga Tribe in Karnataka</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, S. Belur, N. Sathiaseelan, P. Bannulmath, S. Saumya, S. Maralappanavar, Deepak K T, S R Mahadeva Prasanna.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="from scaling intelligence to designing for constraints: the trajectory of ai business models towards ecosystem-based frugal ai y. tran, e. osta, s. v. gandikota, a. sathiaseelan. 2026 working papers">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">From Scaling Intelligence to Designing for Constraints: The Trajectory of AI Business Models towards Ecosystem-Based Frugal AI</h3>
+    <p class="pub-cite">Y. Tran, E. Osta, S. V. Gandikota, <strong>A. Sathiaseelan</strong>.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="from launch fees to orbital risk accounts: pricing satellite risk across the mission lifecycle a. sathiaseelan, space economy initiative, centre for india and global business, cambridge judge business school. 2026 working papers">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">From Launch Fees to Orbital Risk Accounts: Pricing Satellite Risk Across the Mission Lifecycle</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, Space Economy Initiative, Centre for India and Global Business, Cambridge Judge Business School.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="designing a frugal leo constellation with integrated orbital micro data centers a. kabbinale and a. sathiaseelan, space economy initiative, centre for india and global business, cambridge judge business school. 2026 working papers">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Designing a Frugal LEO Constellation with Integrated Orbital Micro Data Centers</h3>
+    <p class="pub-cite">A. Kabbinale and <strong>A. Sathiaseelan</strong>, Space Economy Initiative, Centre for India and Global Business, Cambridge Judge Business School.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="frontier voices: building socially conscious systems with frugal ai, space connectivity and culturally embedded data governance a. sathiaseelan. 2026 working papers">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Frontier Voices: Building Socially Conscious Systems with Frugal AI, Space Connectivity and Culturally Embedded Data Governance</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="rethinking multilingual speech for under-represented languages: tokenisation, training, and evaluation beyond the english-centric paradigm a. sathiaseelan. 2026 working papers">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Rethinking Multilingual Speech for Under-Represented Languages: Tokenisation, Training, and Evaluation Beyond the English-Centric Paradigm</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>.</p>
+    
+  </div>
+</li>
+  </ol>
+</section>
+
+<section class="pub-section" id="journal" data-type="journal">
+  <h2 class="section-heading">Journal articles</h2>
+  <div class="divider"></div>
+  
+  
+  <ol class="pub-list">
+<li class="pub" data-search="picasso: enabling information-centric multi-tenancy at the edge of community mesh networks m. selimi, a. lertsinsrubtavee, a. sathiaseelan, l. cerdà-alabern, l. navarro, elsevier computer networks, september 2019. 2019 journal articles">
+  <span class="pub-year">2019</span>
+  <div class="pub-main">
+    <h3 class="pub-title">PiCasso: Enabling Information-Centric Multi-tenancy at the Edge of Community Mesh Networks</h3>
+    <p class="pub-cite">M. Selimi, A. Lertsinsrubtavee, <strong>A. Sathiaseelan</strong>, L. Cerdà-Alabern, L. Navarro, Elsevier Computer Networks, September 2019.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="blockchain for economically sustainable wireless mesh networks a. rao, m. selimi, a. ali, l. navarro, a. sathiaseelan, j. crowcroft, concurrency and computation: practice and experience, accepted, august 2019. 2019 journal articles">
+  <span class="pub-year">2019</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Blockchain for Economically Sustainable Wireless Mesh Networks</h3>
+    <p class="pub-cite">A. Rao, M. Selimi, A. Ali, L. Navarro, <strong>A. Sathiaseelan</strong>, J. Crowcroft, Concurrency and Computation: Practice and Experience, accepted, August 2019.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="exploring and analysing the african web ecosystem r. fanou, g. tyson, f. pintor, e. leao, p. francois, a. sathiaseelan, acm transactions on the web, september 2018. 2018 journal articles">
+  <span class="pub-year">2018</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Exploring and Analysing the African Web Ecosystem</h3>
+    <p class="pub-cite">R. Fanou, G. Tyson, F. Pintor, E. Leao, P. Francois, <strong>A. Sathiaseelan</strong>, ACM Transactions on the Web, September 2018.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="connecting the edges: a universal, mobile-centric opportunistic communications architecture c. sarros, s. diamantopoulos, s. rene, i. psaras, a. lertsinsrubtavee, c. molina, p. mendes, r. sofia, a. sathiaseelan, g. pavlou, j. crowcroft, v. tsaoussidis, ieee communications magazine, february 2018. 2018 journal articles">
+  <span class="pub-year">2018</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Connecting the edges: A universal, mobile-centric opportunistic communications architecture</h3>
+    <p class="pub-cite">C. Sarros, S. Diamantopoulos, S. Rene, I. Psaras, A. Lertsinsrubtavee, C. Molina, P. Mendes, R. Sofia, <strong>A. Sathiaseelan</strong>, G. Pavlou, J. Crowcroft, V. Tsaoussidis, IEEE Communications Magazine, February 2018.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="approximate networking for universal internet access j. qadir, a. sathiaseelan, u. farooq, m. usama, m. imran, m. shafique, future internet, december 2017. 2017 journal articles">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Approximate Networking for Universal Internet Access</h3>
+    <p class="pub-cite">J. Qadir, <strong>A. Sathiaseelan</strong>, U. Farooq, M. Usama, M. Imran, M. Shafique, Future Internet, December 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="wi-stitch: content delivery in converged edge networks a. raman, n. sastry, a. sathiaseelan, j. chandaria, a. secker, acm sigcomm computer communication review, october 2017. 2017 journal articles">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Wi-Stitch: Content Delivery in Converged Edge Networks</h3>
+    <p class="pub-cite">A. Raman, N. Sastry, <strong>A. Sathiaseelan</strong>, J. Chandaria, A. Secker, ACM SIGCOMM Computer Communication Review, October 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="alternative networks: towards a global access to the internet for all j. saldana, a. arcia-moret, a. sathiaseelan, b. braem, e. pietrosemoli, m. zennaro, j. simo-reigadas, i. komnios, c. rey-moreno, ieee communications magazine, may 2017. 2017 journal articles">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Alternative Networks: Towards a Global Access to the Internet for All</h3>
+    <p class="pub-cite">J. Saldana, A. Arcia-Moret, <strong>A. Sathiaseelan</strong>, B. Braem, E. Pietrosemoli, M. Zennaro, J. Simo-Reigadas, I. Komnios, C. Rey-Moreno, IEEE Communications Magazine, May 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="resource pooling for wireless networks: solutions for the developing world j. qadir, a. sathiaseelan, l. wang, j. crowcroft, acm sigcomm computer communication review, november 2016. 2016 journal articles">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Resource Pooling for Wireless Networks: Solutions for the Developing World</h3>
+    <p class="pub-cite">J. Qadir, <strong>A. Sathiaseelan</strong>, L. Wang, J. Crowcroft, ACM SIGCOMM Computer Communication Review, November 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="the past, present, and future of transport-layer multipath s. habib, j. qadir, a. ali, d. habib, m. li, a. sathiaseelan, elsevier journal of network and computer applications, october 2016. 2016 journal articles">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">The Past, Present, and Future of Transport-Layer Multipath</h3>
+    <p class="pub-cite">S. Habib, J. Qadir, A. Ali, D. Habib, M. Li, <strong>A. Sathiaseelan</strong>, Elsevier Journal of Network and Computer Applications, October 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="crisis analytics: big data driven crisis response j. qadir, a. ali, r. rasool, a. zwitter, a. sathiaseelan, j. crowcroft, journal of international humanitarian action, august 2016. 2016 journal articles">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Crisis Analytics: Big Data Driven Crisis Response</h3>
+    <p class="pub-cite">J. Qadir, A. Ali, R. Rasool, A. Zwitter, <strong>A. Sathiaseelan</strong>, J. Crowcroft, Journal of International Humanitarian Action, August 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="big data for development: applications and techniques a. ali, j. qadir, r. rasool, a. sathiaseelan, a. zwitter, j. crowcroft, big data analytics, july 2016. 2016 journal articles">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Big Data For Development: Applications and Techniques</h3>
+    <p class="pub-cite">A. Ali, J. Qadir, R. Rasool, <strong>A. Sathiaseelan</strong>, A. Zwitter, J. Crowcroft, Big Data Analytics, July 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="development of twazon: an arabic app for weight loss a. alnasser, a. sathiaseelan, d. marrais, a. rahman, journal of medical internet research protocols, may 2016. 2016 journal articles">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Development of Twazon: An Arabic app for weight loss</h3>
+    <p class="pub-cite">A. Alnasser, <strong>A. Sathiaseelan</strong>, D. Marrais, A. Rahman, Journal of Medical Internet Research Protocols, May 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="wild interdisciplinarity: ethnography and computer science m. goulden, c. greiffenhagen, j. crowcroft, d. mcauley, r. mortier, m. radenkovic, a. sathiaseelan, international journal of social research methodology, april 2016. 2016 journal articles">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Wild Interdisciplinarity: Ethnography and Computer Science</h3>
+    <p class="pub-cite">M. Goulden, C. Greiffenhagen, J. Crowcroft, D. McAuley, R. Mortier, M. Radenkovic, <strong>A. Sathiaseelan</strong>, International Journal of Social Research Methodology, April 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="towards an information centric networking architecture for universal internet access d. trossen, a. sathiaseelan, j. ott, acm sigcomm computer communication review, january 2016. 2016 journal articles">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Towards an Information Centric Networking Architecture for Universal Internet Access</h3>
+    <p class="pub-cite">D. Trossen, <strong>A. Sathiaseelan</strong>, J. Ott, ACM SIGCOMM Computer Communication Review, January 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="software-defined wireless mesh networks for internet access sharing a. abujoda, d. dietrich, p. papadimitriou, a. sathiaseelan, elsevier computer networks, october 2015. (all authors contributed equally; names in alphabetical order.) 2015 journal articles">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Software-Defined Wireless Mesh Networks for Internet Access Sharing</h3>
+    <p class="pub-cite">A. Abujoda, D. Dietrich, P. Papadimitriou, <strong>A. Sathiaseelan</strong>, Elsevier Computer Networks, October 2015. (All authors contributed equally; names in alphabetical order.)</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="do arabic weight-loss apps adhere to evidence-informed practices? a. alnasser, a. raja, a. sathiaseelan, d. marrais, a. rahman, translational behavioural medicine, october 2015. 2015 journal articles">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Do Arabic weight-loss apps adhere to evidence-informed practices?</h3>
+    <p class="pub-cite">A. Alnasser, A. Raja, <strong>A. Sathiaseelan</strong>, D. Marrais, A. Rahman, Translational Behavioural Medicine, October 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="exploiting the power of multiplicity: a holistic survey of network-layer multipath j. qadir, a. ali, k. yau, a. sathiaseelan and j. crowcroft, ieee communications surveys and tutorials, july 2015. 2015 journal articles">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Exploiting the power of multiplicity: a holistic survey of network-layer multipath</h3>
+    <p class="pub-cite">J. Qadir, A. Ali, K. Yau, <strong>A. Sathiaseelan</strong> and J. Crowcroft, IEEE Communications Surveys and Tutorials, July 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="what overweight women want from a weight loss app: a qualitative study on arabic women a. alnasser, a. al-khalifa, a. sathiaseelan, d. marrais, journal of medical internet research mhealth and uhealth, april 2015. 2015 journal articles">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">What Overweight Women Want from a Weight Loss App: a Qualitative Study on Arabic Women</h3>
+    <p class="pub-cite">A. Alnasser, A. Al-Khalifa, <strong>A. Sathiaseelan</strong>, D. Marrais, Journal of Medical Internet Research MHealth and UHealth, April 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="enhanced broadband access as a solution to the social and economic problems of the rural digital divide l. townsend, a. sathiaseelan, g. fairhurst, c. wallace, journal of local economy, 28:580–595, september 2013. 2013 journal articles">
+  <span class="pub-year">2013</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Enhanced broadband access as a solution to the social and economic problems of the rural digital divide</h3>
+    <p class="pub-cite">L. Townsend, <strong>A. Sathiaseelan</strong>, G. Fairhurst, C. Wallace, Journal of Local Economy, 28:580–595, September 2013.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="lcd-net: lowest cost denominator networking a. sathiaseelan, j. crowcroft, acm sigcomm computer communication review, april 2013. 2013 journal articles">
+  <span class="pub-year">2013</span>
+  <div class="pub-main">
+    <h3 class="pub-title">LCD-Net: Lowest Cost Denominator Networking</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, J. Crowcroft, ACM SIGCOMM Computer Communication Review, April 2013.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="internet on the move: challenges and solutions a. sathiaseelan, j. crowcroft, acm sigcomm computer communication review, january 2013. 2013 journal articles">
+  <span class="pub-year">2013</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Internet on the Move: Challenges and Solutions</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, J. Crowcroft, ACM SIGCOMM Computer Communication Review, January 2013.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="tcp friendly rate control (tfrc) for bursty media flows a. sathiaseelan and g. fairhurst, elsevier computer communications, 34(15):1836–1847, september 2011. 2011 journal articles">
+  <span class="pub-year">2011</span>
+  <div class="pub-main">
+    <h3 class="pub-title">TCP Friendly Rate Control (TFRC) for Bursty Media Flows</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and G. Fairhurst, Elsevier Computer Communications, 34(15):1836–1847, September 2011.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="the role of location based technologies in intelligent transportation systems n. velaga and a. sathiaseelan, asian journal of information technology, 10(6):227–233, september 2011. 2011 journal articles">
+  <span class="pub-year">2011</span>
+  <div class="pub-main">
+    <h3 class="pub-title">The Role of Location Based Technologies in Intelligent Transportation Systems</h3>
+    <p class="pub-cite">N. Velaga and <strong>A. Sathiaseelan</strong>, Asian Journal of Information Technology, 10(6):227–233, September 2011.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="delivering triple play services over broadband satellite networks g. fairhurst, a. sathiaseelan, c. baudoin, e. callejo, iet communications, 4(13):1544–1555, september 2010. 2010 journal articles">
+  <span class="pub-year">2010</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Delivering Triple Play Services over Broadband Satellite Networks</h3>
+    <p class="pub-cite">G. Fairhurst, <strong>A. Sathiaseelan</strong>, C. Baudoin, E. Callejo, IET Communications, 4(13):1544–1555, September 2010.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="analysing tcp and congestion window validation for bursty traffic i. biswas, a. sathiaseelan, r. secchi and g. fairhurst, international journal of communications, network and system sciences, 3(7), july 2010. 2010 journal articles">
+  <span class="pub-year">2010</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Analysing TCP and Congestion Window Validation for Bursty Traffic</h3>
+    <p class="pub-cite">I. Biswas, <strong>A. Sathiaseelan</strong>, R. Secchi and G. Fairhurst, International Journal of Communications, Network and System Sciences, 3(7), July 2010.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="transport challenges facing a next generation hybrid satellite internet g. fairhurst, a. sathiaseelan, h. cruickshank, c. baudoin, international journal of satellite communications and networking (ijscn), doi:10.1002/sat.974, may 2010. 2010 journal articles">
+  <span class="pub-year">2010</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Transport challenges facing a Next Generation Hybrid Satellite Internet</h3>
+    <p class="pub-cite">G. Fairhurst, <strong>A. Sathiaseelan</strong>, H. Cruickshank, C. Baudoin, International Journal of Satellite Communications and Networking (IJSCN), <a href="https://doi.org/10.1002/sat.974" target="_blank" rel="noopener">doi:10.1002/sat.974</a>, May 2010.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="tcp-r with epdn: handling out of order packets in error prone satellite networks a. sathiaseelan, international journal of communications, network and system sciences, 2(7):675–686, october 2009. 2009 journal articles">
+  <span class="pub-year">2009</span>
+  <div class="pub-main">
+    <h3 class="pub-title">TCP-R with EPDN: Handling out of Order Packets in Error Prone Satellite Networks</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, International Journal of Communications, Network and System Sciences, 2(7):675–686, October 2009.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="using quick-start to enhance tcp friendly rate control performance in bi-directional satellite networks r. secchi, a. sathiaseelan, f. potorti, a. gotta and g. fairhurst, international journal of satellite communications and networking (ijscn), 27(3):141–161, june 2009. 2009 journal articles">
+  <span class="pub-year">2009</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Using Quick-Start to enhance TCP Friendly Rate Control Performance in Bi-directional Satellite Networks</h3>
+    <p class="pub-cite">R. Secchi, <strong>A. Sathiaseelan</strong>, F. Potorti, A. Gotta and G. Fairhurst, International Journal of Satellite Communications and Networking (IJSCN), 27(3):141–161, June 2009.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="communications and networking over satellites: satnex experimental activities and testbeds t. pecorella, l. ronga, p. barsocchi, s. chessa, e. ferro, a. gotta, g. oligeri, f. potorti, r. secchi, t. de cola, a. sathiaseelan, m. castro, j. rosado, c. caini and r. firrincieli, international journal of satellite communications and networking (ijscn), 27(1):1–33, november 2008. 2008 journal articles">
+  <span class="pub-year">2008</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Communications and Networking over Satellites: SatNEx Experimental Activities and Testbeds</h3>
+    <p class="pub-cite">T. Pecorella, L. Ronga, P. Barsocchi, S. Chessa, E. Ferro, A. Gotta, G. Oligeri, F. Potorti, R. Secchi, T. de Cola, <strong>A. Sathiaseelan</strong>, M. Castro, J. Rosado, C. Caini and R. Firrincieli, International Journal of Satellite Communications and Networking (IJSCN), 27(1):1–33, November 2008.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="reorder notifying tcp (rn-tcp) with explicit packet drop notification (epdn) a. sathiaseelan and t. radzik, international journal of communication systems, wiley, 19(6):659–678, september 2005. 2005 journal articles">
+  <span class="pub-year">2005</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Reorder Notifying TCP (RN-TCP) with Explicit Packet Drop Notification (EPDN)</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and T. Radzik, International Journal of Communication Systems, Wiley, 19(6):659–678, September 2005.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="using remote memory paging for handheld devices in a pervasive computing environment a. sathiaseelan and t. radzik, asian journal of information technology, 2(1):8–12, 2003. 2003 journal articles">
+  <span class="pub-year">2003</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Using Remote Memory Paging for Handheld Devices in a Pervasive Computing Environment</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and T. Radzik, Asian Journal of Information Technology, 2(1):8–12, 2003.</p>
+    
+  </div>
+</li>
+  </ol>
+</section>
+
+<section class="pub-section" id="conference" data-type="conference">
+  <h2 class="section-heading">Conference papers</h2>
+  <div class="divider"></div>
+  
+  
+  <ol class="pub-list">
+<li class="pub" data-search="frugal voice: offline community-governed speech models for the soliga tribe in karnataka s. belur, n. sathiaseelan, p. bannulmath, s. saumya, s. maralappanavar, deepak k t, s r mahadeva prasanna, a. sathiaseelan, proceedings of the acm compass, july 2026. 2026 conference papers">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Frugal Voice: Offline Community-Governed Speech Models for the Soliga Tribe in Karnataka</h3>
+    <p class="pub-cite">S. Belur, N. Sathiaseelan, P. Bannulmath, S. Saumya, S. Maralappanavar, Deepak K T, S R Mahadeva Prasanna, <strong>A. Sathiaseelan</strong>, Proceedings of the ACM COMPASS, July 2026.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="the gaius experience: powering a hyperlocal mobile web for communities in emerging regions r. asim, a. sathiaseelan, a. chatterjee, m. lal, y. zaki, l. subramanian, proceedings of the 13th international conference on information &amp; communication technologies and development, december 2020. 2020 conference papers">
+  <span class="pub-year">2020</span>
+  <div class="pub-main">
+    <h3 class="pub-title">The GAIUS Experience: Powering a Hyperlocal Mobile Web for Communities in Emerging Regions</h3>
+    <p class="pub-cite">R. Asim, <strong>A. Sathiaseelan</strong>, A. Chatterjee, M. Lal, Y. Zaki, L. Subramanian, Proceedings of the 13th International Conference on Information &amp; Communication Technologies and Development, December 2020.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="a hyperlocal mobile web for the next 3 billion users a. sathiaseelan, a. chatterjee, m. lal, y. zaki, l. subramanian, proceedings of the 26th annual international conference on mobile computing and networking, september 2020. 2020 conference papers">
+  <span class="pub-year">2020</span>
+  <div class="pub-main">
+    <h3 class="pub-title">A hyperlocal mobile web for the next 3 billion users</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, A. Chatterjee, M. Lal, Y. Zaki, L. Subramanian, Proceedings of the 26th Annual International Conference on Mobile Computing and Networking, September 2020.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="on the potential of google amp to promote local content in developing regions a. phokeer, j. chavula, g. tyson, a. sathiaseelan, m. densmore, n. feamster, d. johnson, comsnets, january 2019. 2019 conference papers">
+  <span class="pub-year">2019</span>
+  <div class="pub-main">
+    <h3 class="pub-title">On the potential of Google AMP to promote local content in developing regions</h3>
+    <p class="pub-cite">A. Phokeer, J. Chavula, G. Tyson, <strong>A. Sathiaseelan</strong>, M. Densmore, N. Feamster, D. Johnson, COMSNETS, January 2019.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="gaius: a new mobile content creation and diffusion ecosystem for emerging regions t. ahmad, y. zaki, t. pötsch, j. chen, a. sathiaseelan, l. subramanian, ictdx, january 2019. 2019 conference papers">
+  <span class="pub-year">2019</span>
+  <div class="pub-main">
+    <h3 class="pub-title">GAIUS: A New Mobile Content Creation And Diffusion Ecosystem For Emerging Regions</h3>
+    <p class="pub-cite">T. Ahmad, Y. Zaki, T. Pötsch, J. Chen, <strong>A. Sathiaseelan</strong>, L. Subramanian, ICTDX, January 2019.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="application-level congestion control: overcoming tcp’s limitations in cellular networks y. zaki, t. pötsch, t. liu, t. ahmad, a. sathiaseelan, j. chen, l. subramanian, usenix atc, july 2018. 2018 conference papers">
+  <span class="pub-year">2018</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Application-level Congestion Control: Overcoming TCP’s limitations in Cellular Networks</h3>
+    <p class="pub-cite">Y. Zaki, T. Pötsch, T. Liu, T. Ahmad, <strong>A. Sathiaseelan</strong>, J. Chen, L. Subramanian, USENIX ATC, July 2018.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="towards blockchain-enabled wireless mesh networks m. selimi, a. rao, a. ali, l. navarro, a. sathiaseelan, acm mobisys workshop on cryptocurrencies and blockchains for distributed systems (cryblock 2018), june 2018. best paper award. 2018 conference papers" data-award>
+  <span class="pub-year">2018</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Towards Blockchain-enabled Wireless Mesh Networks</h3>
+    <p class="pub-cite">M. Selimi, A. Rao, A. Ali, L. Navarro, <strong>A. Sathiaseelan</strong>, ACM MobiSys Workshop on Cryptocurrencies and Blockchains for Distributed Systems (CRYBLOCK 2018), June 2018. Best Paper Award.</p>
+    <span class="badge">Best paper</span>
+  </div>
+</li>
+<li class="pub" data-search="adaptive threshold setting for determining spectrum occupancy in tv white space b. pati, a. lertsinsrubtavee, a. taparugssanagorn, k. kanchanasut, a. sathiaseelan, acm sigcas conference on computing and sustainable societies (compass ’18), june 2018. 2018 conference papers">
+  <span class="pub-year">2018</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Adaptive Threshold Setting for Determining Spectrum Occupancy in TV White Space</h3>
+    <p class="pub-cite">B. Pati, A. Lertsinsrubtavee, A. Taparugssanagorn, K. Kanchanasut, <strong>A. Sathiaseelan</strong>, ACM SIGCAS Conference on Computing and Sustainable Societies (COMPASS ’18), June 2018.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="information-centric multi-access edge computing platform for community mesh networks a. lertsinsrubtavee, m. selimi, a. sathiaseelan, l. cerdà-alabern, l. navarro, acm sigcas conference on computing and sustainable societies (compass ’18), june 2018. 2018 conference papers">
+  <span class="pub-year">2018</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Information-Centric Multi-Access Edge Computing Platform for Community Mesh Networks</h3>
+    <p class="pub-cite">A. Lertsinsrubtavee, M. Selimi, <strong>A. Sathiaseelan</strong>, L. Cerdà-Alabern, L. Navarro, ACM SIGCAS Conference on Computing and Sustainable Societies (COMPASS ’18), June 2018.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="deep diving into africa’s inter-country latencies a. formoso, j. chavula, a. sathiaseelan, g. tyson, ieee infocom, april 2018. 2018 conference papers">
+  <span class="pub-year">2018</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Deep Diving into Africa’s Inter-Country Latencies</h3>
+    <p class="pub-cite">A. Formoso, J. Chavula, <strong>A. Sathiaseelan</strong>, G. Tyson, IEEE INFOCOM, April 2018.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="ntaas: network trustworthiness as a service m. xiang, w. liu, q. bai, a. al-anbuky, j. wu, a. sathiaseelan, 27th international telecommunication networks and applications conference (itnac), november 2017. 2017 conference papers">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">NTaaS: Network Trustworthiness as a Service</h3>
+    <p class="pub-cite">M. Xiang, W. Liu, Q. Bai, A. Al-Anbuky, J. Wu, <strong>A. Sathiaseelan</strong>, 27th International Telecommunication Networks and Applications Conference (ITNAC), November 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="connecting the unconnected 10% of new zealanders by 2025: is a mahitahi approach possible? m. villapol, w. liu, j. gutierrez, l. chiaraviglio, a. sathiaseelan, j. wu, a. bagula, j. qadir, j. song, w. zhang, m. gregory, j. wu, 27th international telecommunication networks and applications conference (itnac), november 2017. 2017 conference papers">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Connecting the Unconnected 10% of New Zealanders by 2025: Is a MahiTahi Approach Possible?</h3>
+    <p class="pub-cite">M. Villapol, W. Liu, J. Gutierrez, L. Chiaraviglio, <strong>A. Sathiaseelan</strong>, J. Wu, A. Bagula, J. Qadir, J. Song, W. Zhang, M. Gregory, J. Wu, 27th International Telecommunication Networks and Applications Conference (ITNAC), November 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="picasso: a lightweight edge computing platform a. lertsinsrubtavee, a. ali, c. molina, a. sathiaseelan, j. crowcroft, ieee cloudnet, september 2017. 2017 conference papers">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">PiCasso: A Lightweight Edge Computing Platform</h3>
+    <p class="pub-cite">A. Lertsinsrubtavee, A. Ali, C. Molina, <strong>A. Sathiaseelan</strong>, J. Crowcroft, IEEE CloudNet, September 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="exploring http header manipulation in-the-wild g. tyson, s. huang, f. cuadrado, i. castro, v. perta, a. sathiaseelan, s. uhlig, 26th international world wide web conference (www), april 2017. 2017 conference papers">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Exploring HTTP Header Manipulation In-The-Wild</h3>
+    <p class="pub-cite">G. Tyson, S. Huang, F. Cuadrado, I. Castro, V. Perta, <strong>A. Sathiaseelan</strong>, S. Uhlig, 26th International World Wide Web Conference (WWW), April 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="peer provided cell-like networks built out of thin air a. arcia-moret, z. gilani, a. sathiaseelan, j. crowcroft, ieee ccnc, january 2017. 2017 conference papers">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Peer provided cell-like networks built out of thin air</h3>
+    <p class="pub-cite">A. Arcia-Moret, Z. Gilani, <strong>A. Sathiaseelan</strong>, J. Crowcroft, IEEE CCNC, January 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="implementation and evaluation of an information centric based smart lighting controller u. silva, a. lertsinsrubtavee, a. sathiaseelan, k. kanchanasut, acm sigcomm aintec, december 2016. 2016 conference papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Implementation and Evaluation of an Information Centric based Smart Lighting Controller</h3>
+    <p class="pub-cite">U. Silva, A. Lertsinsrubtavee, <strong>A. Sathiaseelan</strong>, K. Kanchanasut, ACM SIGCOMM AINTEC, December 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="mp-alm: exploring reliable multipath multicast streaming with multipath tcp a. ali, j. qadir, a. sathiaseelan, k. alvin, j. crowcroft, ieee lcn, november 2016. 2016 conference papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">MP-ALM: Exploring Reliable Multipath Multicast Streaming with Multipath TCP</h3>
+    <p class="pub-cite">A. Ali, J. Qadir, <strong>A. Sathiaseelan</strong>, K. Alvin, J. Crowcroft, IEEE LCN, November 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="bandwidth-aware service placement in community network clouds m. selimi, l. cerdà-alabern, l. wang, a. sathiaseelan, l. veiga, f. freitag, ieee lcn, november 2016. 2016 conference papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Bandwidth-aware Service Placement in Community Network Clouds</h3>
+    <p class="pub-cite">M. Selimi, L. Cerdà-Alabern, L. Wang, <strong>A. Sathiaseelan</strong>, L. Veiga, F. Freitag, IEEE LCN, November 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="on content indexing for off-path caching in information centric networks s. bayhan, l. wang, j. ott, j. kangasharju, a. sathiaseelan, j. crowcroft, acm icn, september 2016. 2016 conference papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">On Content Indexing for Off-Path Caching in Information Centric Networks</h3>
+    <p class="pub-cite">S. Bayhan, L. Wang, J. Ott, J. Kangasharju, <strong>A. Sathiaseelan</strong>, J. Crowcroft, ACM ICN, September 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="pushing the frontier: exploring the african web ecosystem r. fanou, g. tyson, p. francois, a. sathiaseelan, 25th international world wide web conference (www), april 2016. 2016 conference papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Pushing the Frontier: Exploring the African Web Ecosystem</h3>
+    <p class="pub-cite">R. Fanou, G. Tyson, P. Francois, <strong>A. Sathiaseelan</strong>, 25th International World Wide Web Conference (WWW), April 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="intelligent network discovery for next generation community wireless networks a. arcia-moret, a. araujo, j. aguilar, l. molina, a. sathiaseelan, ieee wons, january 2016. 2016 conference papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Intelligent Network Discovery for Next Generation Community Wireless Networks</h3>
+    <p class="pub-cite">A. Arcia-Moret, A. Araujo, J. Aguilar, L. Molina, <strong>A. Sathiaseelan</strong>, IEEE WONS, January 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="inferring network infrastructural behaviour during disasters z. gilani, a. sathiaseelan, j. crowcroft, v. pejovic, ieee ccnc, january 2016. 2016 conference papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Inferring network infrastructural behaviour during disasters</h3>
+    <p class="pub-cite">Z. Gilani, <strong>A. Sathiaseelan</strong>, J. Crowcroft, V. Pejovic, IEEE CCNC, January 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="understanding internet usage and network locality in a rural community wireless mesh network a. lertsinsrubtavee, l. wang, a. sathiaseelan, n. weshsuwannarugs, a. tunpan, k. kanchanasut, j. crowcroft, acm sigcomm aintec, thailand, november 2015. best paper award. 2015 conference papers" data-award>
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Understanding Internet Usage and Network Locality in a Rural Community Wireless Mesh Network</h3>
+    <p class="pub-cite">A. Lertsinsrubtavee, L. Wang, <strong>A. Sathiaseelan</strong>, N. Weshsuwannarugs, A. Tunpan, K. Kanchanasut, J. Crowcroft, ACM SIGCOMM AINTEC, Thailand, November 2015. Best Paper Award.</p>
+    <span class="badge">Best paper</span>
+  </div>
+</li>
+<li class="pub" data-search="pro-diluvian: understanding scoped-flooding for content discovery in information-centric networking l. wang, s. bayhan, j. ott, j. kangasharju, a. sathiaseelan, j. crowcroft, acm icn, san francisco, september 2015. best paper award. 2015 conference papers" data-award>
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Pro-Diluvian: Understanding Scoped-Flooding for Content Discovery in Information-Centric Networking</h3>
+    <p class="pub-cite">L. Wang, S. Bayhan, J. Ott, J. Kangasharju, <strong>A. Sathiaseelan</strong>, J. Crowcroft, ACM ICN, San Francisco, September 2015. Best Paper Award.</p>
+    <span class="badge">Best paper</span>
+  </div>
+</li>
+<li class="pub" data-search="a feasibility study of an in-the-wild experimental public access wifi network a. sathiaseelan, r. mortier, m. goulden, c. greiffenhagen, m. radenkovic, j. crowcroft, d. mcauley, acm dev, san jose, december 2014. 2014 conference papers">
+  <span class="pub-year">2014</span>
+  <div class="pub-main">
+    <h3 class="pub-title">A Feasibility Study of an In-the-Wild Experimental Public Access WiFi Network</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, R. Mortier, M. Goulden, C. Greiffenhagen, M. Radenkovic, J. Crowcroft, D. McAuley, ACM DEV, San Jose, December 2014.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="ledbat performance in subpacket regimes i. komnios, a. sathiaseelan, j. crowcroft, ieee/ifip wons, austria, april 2014. 2014 conference papers">
+  <span class="pub-year">2014</span>
+  <div class="pub-main">
+    <h3 class="pub-title">LEDBAT Performance in Subpacket Regimes</h3>
+    <p class="pub-cite">I. Komnios, <strong>A. Sathiaseelan</strong>, J. Crowcroft, IEEE/IFIP WONS, Austria, April 2014.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="less-than-best effort capacity sharing over high bdp networks with ledbat n. kuhn, o. mehani, a. sathiaseelan, e. lochin, ieee vehicular technology conference, las vegas, september 2013. 2013 conference papers">
+  <span class="pub-year">2013</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Less-than-Best Effort capacity sharing over high BDP networks with LEDBAT</h3>
+    <p class="pub-cite">N. Kuhn, O. Mehani, <strong>A. Sathiaseelan</strong>, E. Lochin, IEEE Vehicular Technology Conference, Las Vegas, September 2013.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="flexible qos support in dvb-rcs2 z. hossain, a. sathiaseelan, r. secchi, g. fairhurst, 5th international conference on personal satellite services (psats), june 2013. 2013 conference papers">
+  <span class="pub-year">2013</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Flexible QoS Support in DVB-RCS2</h3>
+    <p class="pub-cite">Z. Hossain, <strong>A. Sathiaseelan</strong>, R. Secchi, G. Fairhurst, 5th International Conference on Personal Satellite Services (PSATS), June 2013.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="next generation satellite for enabling universal service commitment z. hossain, a. sathiaseelan, l. townsend, g. fairhurst, c. wallace, digital futures, aberdeen, october 2012. 2012 conference papers">
+  <span class="pub-year">2012</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Next Generation Satellite for Enabling Universal Service Commitment</h3>
+    <p class="pub-cite">Z. Hossain, <strong>A. Sathiaseelan</strong>, L. Townsend, G. Fairhurst, C. Wallace, Digital Futures, Aberdeen, October 2012.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="evaluating web traffic performance over dvb-rcs2 r. secchi, a. sathiaseelan and g. fairhurst, 4th international icst conference on personal satellite services (psats), bradford, march 2012. 2012 conference papers">
+  <span class="pub-year">2012</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Evaluating Web Traffic Performance over DVB-RCS2</h3>
+    <p class="pub-cite">R. Secchi, <strong>A. Sathiaseelan</strong> and G. Fairhurst, 4th International ICST Conference on Personal Satellite Services (PSATS), Bradford, March 2012.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="universal service provisioning using next generation access technologies a. sathiaseelan and g. fairhurst, digital futures, nottingham, october 2010. 2010 conference papers">
+  <span class="pub-year">2010</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Universal Service Provisioning using Next Generation Access Technologies</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and G. Fairhurst, Digital Futures, Nottingham, October 2010.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="performance of voip using dccp over a dvb-rcs network a. sathiaseelan and g. fairhurst, ieee international conference on communications (icc), glasgow, 2007. 2007 conference papers">
+  <span class="pub-year">2007</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Performance of VoIP using DCCP over a DVB-RCS Network</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and G. Fairhurst, IEEE International Conference on Communications (ICC), Glasgow, 2007.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="multimedia congestion control for broadband wireless networks a. sathiaseelan and g. fairhurst, ist mobile summit, budapest, 2007. 2007 conference papers">
+  <span class="pub-year">2007</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Multimedia Congestion Control for Broadband Wireless Networks</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and G. Fairhurst, IST Mobile Summit, Budapest, 2007.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="next-generation satellite systems with ipv6 l. fan, c. baudoin, l. liang, a.y. garcia, g. fairhurst, a. sathiaseelan, j.a. guerra, i. melhus, a. ramos, d. perez, r. castellot, s. iyengar, e.c. luis, m.c. domingo, h. cruickshank, z. sun, 25th aiaa international communications satellite systems conference, south korea, 2007. 2007 conference papers">
+  <span class="pub-year">2007</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Next-Generation Satellite Systems with IPv6</h3>
+    <p class="pub-cite">L. Fan, C. Baudoin, L. Liang, A.Y. Garcia, G. Fairhurst, <strong>A. Sathiaseelan</strong>, J.A. Guerra, I. Melhus, A. Ramos, D. Perez, R. Castellot, S. Iyengar, E.C. Luis, M.C. Domingo, H. Cruickshank, Z. Sun, 25th AIAA International Communications Satellite Systems Conference, South Korea, 2007.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="delivery of multimedia services using broadband satellite networks a. sathiaseelan, g. fairhurst, a. yun, e.c. luis, c. baudoin, m. mazzella, broadband europe, geneva, 2006. 2006 conference papers">
+  <span class="pub-year">2006</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Delivery of Multimedia Services using Broadband Satellite Networks</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, G. Fairhurst, A. Yun, E.C. Luis, C. Baudoin, M. Mazzella, Broadband Europe, Geneva, 2006.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="robust tcp (tcp-r) with explicit packet drop notification (epdn) for satellite networks a. sathiaseelan and t. radzik, proceedings of the 4th international conference on networking (icn ’05), reunion island, france (lncs 3421, pp. 250–257), april 2005. 2005 conference papers">
+  <span class="pub-year">2005</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Robust TCP (TCP-R) with Explicit Packet Drop Notification (EPDN) for Satellite Networks</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and T. Radzik, Proceedings of the 4th International Conference on Networking (ICN ’05), Reunion Island, France (LNCS 3421, pp. 250–257), April 2005.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="improving the performance of tcp in the case of packet reordering a. sathiaseelan and t. radzik, proceedings of the 7th ieee international conference on high speed networks and multimedia communications (hsnmc ’04), toulouse, france (lncs 3079, pp. 63–75), july 2004. 2004 conference papers">
+  <span class="pub-year">2004</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Improving the Performance of TCP in the Case of Packet Reordering</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and T. Radzik, Proceedings of the 7th IEEE International Conference on High Speed Networks and Multimedia Communications (HSNMC ’04), Toulouse, France (LNCS 3079, pp. 63–75), July 2004.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="rd-tcp: reorder detecting tcp a. sathiaseelan and t. radzik, proceedings of the 6th ieee international conference on high speed networks and multimedia communications (hsnmc ’03), estoril, portugal (lncs 2720, pp. 471–480), july 2003. 2003 conference papers">
+  <span class="pub-year">2003</span>
+  <div class="pub-main">
+    <h3 class="pub-title">RD-TCP: Reorder Detecting TCP</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and T. Radzik, Proceedings of the 6th IEEE International Conference on High Speed Networks and Multimedia Communications (HSNMC ’03), Estoril, Portugal (LNCS 2720, pp. 471–480), July 2003.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="shifting to virtual classroom paradigm using intelligent agents s.v. iyer and a. sathiaseelan, proceedings of the national technical symposium on electronics: advances and trends, arunai engineering college, tiruvannamalai, india, january 2000. second prize, best student paper. 2000 conference papers" data-award>
+  <span class="pub-year">2000</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Shifting to Virtual Classroom Paradigm using Intelligent Agents</h3>
+    <p class="pub-cite">S.V. Iyer and <strong>A. Sathiaseelan</strong>, Proceedings of the National Technical Symposium on Electronics: Advances and Trends, Arunai Engineering College, Tiruvannamalai, India, January 2000. Second prize, best student paper.</p>
+    <span class="badge">Second prize, best student paper</span>
+  </div>
+</li>
+  </ol>
+</section>
+
+<section class="pub-section" id="standard" data-type="standard">
+  <h2 class="section-heading">Standards contributions</h2>
+  <div class="divider"></div>
+  <p class="section-note">Contributions to IETF and ETSI specifications, and standards leadership roles.</p>
+  <div class="roles"><div class="role"><span class="role-label">Chair</span><p>Internet Research Task Force, Global Access to the Internet for All (GAIA) Research Group</p><span class="role-years">2014 to 2018</span></div><div class="role"><span class="role-label">Member</span><p>Internet Research Steering Group, Internet Engineering Task Force (IETF)</p><span class="role-years">2014 to 2018</span></div></div>
+  <ol class="pub-list">
+<li class="pub" data-search="alternative network deployments: taxonomy, characterization, technologies and architectures j. saldana, a. arcia-moret, b. braem, e. pietrosemoli, a. sathiaseelan, m. zennaro, ietf rfc 7962, august 2016. 2016 standards contributions">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Alternative Network Deployments: Taxonomy, characterization, technologies and architectures</h3>
+    <p class="pub-cite">J. Saldana, A. Arcia-Moret, B. Braem, E. Pietrosemoli, <strong>A. Sathiaseelan</strong>, M. Zennaro, <a href="https://www.rfc-editor.org/rfc/rfc7962" target="_blank" rel="noopener">IETF RFC 7962</a>, August 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="updating tcp to support variable-rate traffic g. fairhurst, a. sathiaseelan, r. secchi, ietf rfc 7661, november 2015. 2015 standards contributions">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Updating TCP to support Variable-Rate Traffic</h3>
+    <p class="pub-cite">G. Fairhurst, <strong>A. Sathiaseelan</strong>, R. Secchi, <a href="https://www.rfc-editor.org/rfc/rfc7661" target="_blank" rel="noopener">IETF RFC 7661</a>, November 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="dvb interactive satellite system (dvb-rcs2); part 3: higher layers satellite specification etsi ts 101 545-3, 2013 (contributor). 2013 standards contributions">
+  <span class="pub-year">2013</span>
+  <div class="pub-main">
+    <h3 class="pub-title">DVB Interactive Satellite System (DVB-RCS2); Part 3: Higher Layers Satellite Specification</h3>
+    <p class="pub-cite">ETSI TS 101 545-3, 2013 (contributor).</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="low extra delay background transport (ledbat) s. shalunov, g. hazel, j. iyengar, m. kuehlewind, ietf rfc 6817, december 2012 (core contributor). 2012 standards contributions">
+  <span class="pub-year">2012</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Low Extra Delay Background Transport (LEDBAT)</h3>
+    <p class="pub-cite">S. Shalunov, G. Hazel, J. Iyengar, M. Kuehlewind, <a href="https://www.rfc-editor.org/rfc/rfc6817" target="_blank" rel="noopener">IETF RFC 6817</a>, December 2012 (core contributor).</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="rtp and the datagram congestion control protocol (dccp) c. perkins, ietf rfc 5762, april 2010 (contributor). 2010 standards contributions">
+  <span class="pub-year">2010</span>
+  <div class="pub-main">
+    <h3 class="pub-title">RTP and the Datagram Congestion Control Protocol (DCCP)</h3>
+    <p class="pub-cite">C. Perkins, <a href="https://www.rfc-editor.org/rfc/rfc5762" target="_blank" rel="noopener">IETF RFC 5762</a>, April 2010 (contributor).</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="quick-start for dccp g. fairhurst and a. sathiaseelan, ietf rfc 5634, august 2009. 2009 standards contributions">
+  <span class="pub-year">2009</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Quick-Start for DCCP</h3>
+    <p class="pub-cite">G. Fairhurst and <strong>A. Sathiaseelan</strong>, <a href="https://www.rfc-editor.org/rfc/rfc5634" target="_blank" rel="noopener">IETF RFC 5634</a>, August 2009.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="profile for dccp congestion control id 4: the small-packet variant of tfrc congestion control s. floyd and e. kohler, ietf rfc 5622, august 2009 (contributor). 2009 standards contributions">
+  <span class="pub-year">2009</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Profile for DCCP Congestion Control ID 4: the Small-Packet Variant of TFRC Congestion Control</h3>
+    <p class="pub-cite">S. Floyd and E. Kohler, <a href="https://www.rfc-editor.org/rfc/rfc5622" target="_blank" rel="noopener">IETF RFC 5622</a>, August 2009 (contributor).</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="tcp friendly rate control (tfrc): protocol specification s. floyd, m. handley, j. padhye, j. widmer, ietf rfc 5348, september 2008 (core contributor). 2008 standards contributions">
+  <span class="pub-year">2008</span>
+  <div class="pub-main">
+    <h3 class="pub-title">TCP Friendly Rate Control (TFRC): Protocol Specification</h3>
+    <p class="pub-cite">S. Floyd, M. Handley, J. Padhye, J. Widmer, <a href="https://www.rfc-editor.org/rfc/rfc5348" target="_blank" rel="noopener">IETF RFC 5348</a>, September 2008 (core contributor).</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="faster restart for tcp friendly rate control (tfrc) e. kohler, s. floyd and a. sathiaseelan. expired, draft-ietf-dccp-tfrc-faster-restart-06.txt. draft standards contributions">
+  <span class="pub-year">Draft</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Faster Restart for TCP Friendly Rate Control (TFRC)</h3>
+    <p class="pub-cite">E. Kohler, S. Floyd and <strong>A. Sathiaseelan</strong>. Expired, draft-ietf-dccp-tfrc-faster-restart-06.txt.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="an architecture to support explicit rate signaling over end-to-end paths d. lopez, e. lochin, a. sathiaseelan. expired, draft-lopez-ietf-tsvwg-ipern-00.txt. draft standards contributions">
+  <span class="pub-year">Draft</span>
+  <div class="pub-main">
+    <h3 class="pub-title">An architecture to support explicit rate signaling over End-to-End paths</h3>
+    <p class="pub-cite">D. Lopez, E. Lochin, <strong>A. Sathiaseelan</strong>. Expired, draft-lopez-ietf-tsvwg-ipern-00.txt.</p>
+    
+  </div>
+</li>
+  </ol>
+</section>
+
+<section class="pub-section" id="workshop" data-type="workshop">
+  <h2 class="section-heading">Workshop papers</h2>
+  <div class="divider"></div>
+  
+  
+  <ol class="pub-list">
+<li class="pub" data-search="modeling economic viability for scalable ai deployment in emerging regions r. asim, a. bhardwaj, a. sathiaseelan, y. zaki, l. subramanian, proceedings of the 4th workshop on practical adoption challenges of ml for systems, october 2025. 2025 workshop papers">
+  <span class="pub-year">2025</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Modeling Economic Viability for Scalable AI Deployment in Emerging Regions</h3>
+    <p class="pub-cite">R. Asim, A. Bhardwaj, <strong>A. Sathiaseelan</strong>, Y. Zaki, L. Subramanian, Proceedings of the 4th Workshop on Practical Adoption Challenges of ML for Systems, October 2025.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="towards blockchain-enabled wireless mesh networks m. selimi, a. rao, a. ali, l. navarro, a. sathiaseelan, acm mobisys workshop on cryptocurrencies and blockchains for distributed systems (cryblock), june 2018. selected as one of the best papers. 2018 workshop papers" data-award>
+  <span class="pub-year">2018</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Towards Blockchain-enabled Wireless Mesh Networks</h3>
+    <p class="pub-cite">M. Selimi, A. Rao, A. Ali, L. Navarro, <strong>A. Sathiaseelan</strong>, ACM MobiSys Workshop on Cryptocurrencies and Blockchains for Distributed Systems (CRYBLOCK), June 2018. Selected as one of the best papers.</p>
+    <span class="badge">Best paper</span>
+  </div>
+</li>
+<li class="pub" data-search="wi-stitch: content delivery in converged edge networks a. raman, n. sastry, a. sathiaseelan, j. chandaria, a. secker, acm sigcomm mecomm, august 2017. best paper award. 2017 workshop papers" data-award>
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Wi-Stitch: Content Delivery in Converged Edge Networks</h3>
+    <p class="pub-cite">A. Raman, N. Sastry, <strong>A. Sathiaseelan</strong>, J. Chandaria, A. Secker, ACM SIGCOMM MECOMM, August 2017. Best Paper Award.</p>
+    <span class="badge">Best paper</span>
+  </div>
+</li>
+<li class="pub" data-search="uav-assisted edge infrastructure for challenged networks m. narang, m. xiang, w. liu, j. gutierrez, l. chiaraviglio, a. sathiaseelan, a. merwaday, ieee infocom workshop on wireless communications and networking in extreme environments, may 2017. 2017 workshop papers">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">UAV-assisted Edge Infrastructure for Challenged Networks</h3>
+    <p class="pub-cite">M. Narang, M. Xiang, W. Liu, J. Gutierrez, L. Chiaraviglio, <strong>A. Sathiaseelan</strong>, A. Merwaday, IEEE INFOCOM Workshop on Wireless Communications and Networking in Extreme Environments, May 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="cloudrone: micro clouds in the sky a. sathiaseelan, a. lertsinsrubtavee, a. jagan, p. baskaran, j. crowcroft, acm mobisys dronet, june 2016. 2016 workshop papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Cloudrone: Micro Clouds in the Sky</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, A. Lertsinsrubtavee, A. Jagan, P. Baskaran, J. Crowcroft, ACM MobiSys DroNet, June 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="making community networks economically sustainable, the guifi.net experience r. baig, l. dalmau, r. roca, l. navarro, f. freitag, a. sathiaseelan, acm sigcomm gaia, august 2016. 2016 workshop papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Making Community Networks economically sustainable, the guifi.net experience</h3>
+    <p class="pub-cite">R. Baig, L. Dalmau, R. Roca, L. Navarro, F. Freitag, <strong>A. Sathiaseelan</strong>, ACM SIGCOMM GAIA, August 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="will 5g see its blind side? evolving 5g for universal internet access o. onireti, j. qadir, m. imran, a. sathiaseelan, acm sigcomm gaia, august 2016. 2016 workshop papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Will 5G See its Blind Side? Evolving 5G for Universal Internet Access</h3>
+    <p class="pub-cite">O. Onireti, J. Qadir, M. Imran, <strong>A. Sathiaseelan</strong>, ACM SIGCOMM GAIA, August 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="open and regionalised spectrum repositories for emerging countries a. arcia-moret, a. sathiaseelan, m. zennaro, f. rondon, e. pietrosemoli, d. johnson, acm sigcomm gaia, august 2016. 2016 workshop papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Open and regionalised spectrum repositories for emerging countries</h3>
+    <p class="pub-cite">A. Arcia-Moret, <strong>A. Sathiaseelan</strong>, M. Zennaro, F. Rondon, E. Pietrosemoli, D. Johnson, ACM SIGCOMM GAIA, August 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="taming limits with approximate networking j. qadir, a. sathiaseelan, l. wang, j. crowcroft, acm limits, june 2016. 2016 workshop papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Taming Limits with Approximate Networking</h3>
+    <p class="pub-cite">J. Qadir, <strong>A. Sathiaseelan</strong>, L. Wang, J. Crowcroft, ACM LIMITS, June 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="litelab: efficient large-scale network experiments l. wang, a. sathiaseelan, j. crowcroft, j. kangasharju, ieee ccnc fi4d workshop, january 2016. 2016 workshop papers">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Litelab: Efficient Large-scale Network Experiments</h3>
+    <p class="pub-cite">L. Wang, <strong>A. Sathiaseelan</strong>, J. Crowcroft, J. Kangasharju, IEEE CCNC FI4D Workshop, January 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="does the internet deserve everybody? y. elkhatib, g. tyson and a. sathiaseelan, acm sigcomm ns ethics workshop, august 2015. 2015 workshop papers">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Does the Internet deserve everybody?</h3>
+    <p class="pub-cite">Y. Elkhatib, G. Tyson and <strong>A. Sathiaseelan</strong>, ACM SIGCOMM NS Ethics Workshop, August 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="scandex: service centric networking for challenged decentralised networks a. sathiaseelan, l. wang, a. aucinas, g. tyson and j. crowcroft, acm mobisys diy workshop, may 2015. 2015 workshop papers">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">SCANDEX: Service Centric Networking for Challenged Decentralised Networks</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, L. Wang, A. Aucinas, G. Tyson and J. Crowcroft, ACM MobiSys DIY Workshop, May 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="exploring the role of smart data pricing in enabling affordable internet access a. sathiaseelan, g. tyson and s. sen, ieee infocom smart data pricing workshop (sdp 2015), hong kong, april 2015. 2015 workshop papers">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Exploring the Role of Smart Data Pricing in Enabling Affordable Internet Access</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, G. Tyson and S. Sen, IEEE INFOCOM Smart Data Pricing Workshop (SDP 2015), Hong Kong, April 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="could we fit the internet in a box? g. tyson, a. sathiaseelan, j. ott, proc. embracing global computing in emerging economies workshop (egc), almaty, kazakhstan, february 2015. 2015 workshop papers">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Could we Fit the Internet in a Box?</h3>
+    <p class="pub-cite">G. Tyson, <strong>A. Sathiaseelan</strong>, J. Ott, Proc. Embracing Global Computing in Emerging Economies Workshop (EGC), Almaty, Kazakhstan, February 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="software defined crowdshared wireless mesh networks a. abujoda, a. sathiaseelan, a. rizk, p. papadimitriou, 3rd international ieee workshop on community networks and bottom-up-broadband (cnbub), october 2014. 2014 workshop papers">
+  <span class="pub-year">2014</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Software Defined Crowdshared Wireless Mesh Networks</h3>
+    <p class="pub-cite">A. Abujoda, <strong>A. Sathiaseelan</strong>, A. Rizk, P. Papadimitriou, 3rd International IEEE Workshop on Community Networks and Bottom-up-Broadband (CNBuB), October 2014.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="an internet architecture for the challenged a. sathiaseelan, d. trossen, i. komnios, j. ott, j. crowcroft, iab internet technology adoption and transition (itat) workshop, cambridge, december 2013. 2013 workshop papers">
+  <span class="pub-year">2013</span>
+  <div class="pub-main">
+    <h3 class="pub-title">An Internet Architecture for the Challenged</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, D. Trossen, I. Komnios, J. Ott, J. Crowcroft, IAB Internet Technology Adoption and Transition (ITAT) Workshop, Cambridge, December 2013.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="virtual public networks a. sathiaseelan, c. rotsos, c.s. sriram, d. trossen, p. papadimitriou, j. crowcroft, 2nd european workshop on software defined networks (ewsdn), berlin, october 2013. 2013 workshop papers">
+  <span class="pub-year">2013</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Virtual Public Networks</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, C. Rotsos, C.S. Sriram, D. Trossen, P. Papadimitriou, J. Crowcroft, 2nd European Workshop on Software Defined Networks (EWSDN), Berlin, October 2013.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="enhancing tcp performance to support variable-rate traffic a. sathiaseelan, r. secchi, g. fairhurst, acm conext capacity sharing workshop, france, december 2012. 2012 workshop papers">
+  <span class="pub-year">2012</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Enhancing TCP Performance to support Variable-Rate Traffic</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, R. Secchi, G. Fairhurst, ACM CoNEXT Capacity Sharing Workshop, France, December 2012.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="on tcp-friendly and active queue management interaction of satellite links r. secchi, a. sathiaseelan and g. fairhurst, ieee international workshop on satellite and space communications (iwssc), toulouse, 2008. 2008 workshop papers">
+  <span class="pub-year">2008</span>
+  <div class="pub-main">
+    <h3 class="pub-title">On TCP-friendly and Active Queue Management Interaction of Satellite Links</h3>
+    <p class="pub-cite">R. Secchi, <strong>A. Sathiaseelan</strong> and G. Fairhurst, IEEE International Workshop on Satellite and Space Communications (IWSSC), Toulouse, 2008.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="satsix architecture l. fan, c. baudoin, l. liang, a.y. garcia, g. fairhurst, a. sathiaseelan, j.a. guerra, i. melhus, a. ramos, d. perez, r. castellot, s. iyengar, e.c. luis, m.c. domingo, h. cruickshank, z. sun, international workshop on ip networking over next-generation satellite systems, budapest, 2007. 2007 workshop papers">
+  <span class="pub-year">2007</span>
+  <div class="pub-main">
+    <h3 class="pub-title">SATSIX Architecture</h3>
+    <p class="pub-cite">L. Fan, C. Baudoin, L. Liang, A.Y. Garcia, G. Fairhurst, <strong>A. Sathiaseelan</strong>, J.A. Guerra, I. Melhus, A. Ramos, D. Perez, R. Castellot, S. Iyengar, E.C. Luis, M.C. Domingo, H. Cruickshank, Z. Sun, International Workshop on IP Networking over Next-Generation Satellite Systems, Budapest, 2007.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="using quickstart to improve the performance of tfrc-sp over satellite networks a. sathiaseelan and g. fairhurst, ieee international workshop on satellite and space communications (iwssc), madrid, 2006. 2006 workshop papers">
+  <span class="pub-year">2006</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Using Quickstart to Improve the Performance of TFRC-SP over Satellite Networks</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and G. Fairhurst, IEEE International Workshop on Satellite and Space Communications (IWSSC), Madrid, 2006.</p>
+    
+  </div>
+</li>
+  </ol>
+</section>
+
+<section class="pub-section" id="poster" data-type="poster">
+  <h2 class="section-heading">Refereed posters</h2>
+  <div class="divider"></div>
+  
+  
+  <ol class="pub-list">
+<li class="pub" data-search="application-level congestion control: overcoming tcp’s limitations in cellular networks y. zaki, t. pötsch, t. liu, t. ahmad, a. sathiaseelan, j. chen, l. subramanian, usenix atc, july 2018. 2018 refereed posters">
+  <span class="pub-year">2018</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Application-level Congestion Control: Overcoming TCP’s limitations in Cellular Networks</h3>
+    <p class="pub-cite">Y. Zaki, T. Pötsch, T. Liu, T. Ahmad, <strong>A. Sathiaseelan</strong>, J. Chen, L. Subramanian, USENIX ATC, July 2018.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="icn-based edge service deployment in challenged networks c. sarros, a. lertsinsrubtavee, c. molina, k. prasopoulos, s. diamantopoulos, d. vardalis, a. sathiaseelan, acm icn, september 2017. 2017 refereed posters">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">ICN-based Edge Service Deployment in Challenged Networks</h3>
+    <p class="pub-cite">C. Sarros, A. Lertsinsrubtavee, C. Molina, K. Prasopoulos, S. Diamantopoulos, D. Vardalis, <strong>A. Sathiaseelan</strong>, ACM ICN, September 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="named data networking based smart home lighting u. silva, a. lertsinsrubtavee, a. sathiaseelan, k. kanchanasut, acm sigcomm, august 2016. 2016 refereed posters">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Named Data Networking Based Smart Home Lighting</h3>
+    <p class="pub-cite">U. Silva, A. Lertsinsrubtavee, <strong>A. Sathiaseelan</strong>, K. Kanchanasut, ACM SIGCOMM, August 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="assisted network discovery for next generation wireless networks a. arcia-moret, a. sathiaseelan, a. araujo, j. aguilar, l. molina, ieee ccnc, january 2016. 2016 refereed posters">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Assisted network discovery for next generation wireless networks</h3>
+    <p class="pub-cite">A. Arcia-Moret, <strong>A. Sathiaseelan</strong>, A. Araujo, J. Aguilar, L. Molina, IEEE CCNC, January 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="octopus: a zero-cost architecture for stream network monitoring a. arcia-moret, a. sathiaseelan, j. gomez, acm dev, december 2015. 2015 refereed posters">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Octopus: A Zero-Cost Architecture for Stream Network Monitoring</h3>
+    <p class="pub-cite">A. Arcia-Moret, <strong>A. Sathiaseelan</strong>, J. Gomez, ACM DEV, December 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="open and regionalised spectrum repositories for emerging countries a. arcia-moret, a. sathiaseelan, f. rondon, m. zennaro, e. pietrosemoli, ieee dyspan future directions in spectrum management research, september 2015. 2015 refereed posters">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Open and Regionalised Spectrum Repositories for Emerging Countries</h3>
+    <p class="pub-cite">A. Arcia-Moret, <strong>A. Sathiaseelan</strong>, F. Rondon, M. Zennaro, E. Pietrosemoli, IEEE DySPAN Future Directions in Spectrum Management Research, September 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="architecting a low cost television white space network for developing regions m. zennaro, e. pietrosemoli, a. sathiaseelan, acm dev, san jose, december 2014. 2014 refereed posters">
+  <span class="pub-year">2014</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Architecting a Low Cost Television White Space Network For Developing Regions</h3>
+    <p class="pub-cite">M. Zennaro, E. Pietrosemoli, <strong>A. Sathiaseelan</strong>, ACM DEV, San Jose, December 2014.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="social sdn: online social networks integration in wireless network provisioning a. sathiaseelan, s. seddiki, s. stoyanov, d. trossen, acm sigcomm, august 2014. 2014 refereed posters">
+  <span class="pub-year">2014</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Social SDN: Online Social Networks Integration in Wireless Network Provisioning</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, S. Seddiki, S. Stoyanov, D. Trossen, ACM SIGCOMM, August 2014.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="public access wifi service (paws) a. sathiaseelan, j. crowcroft, m. goulden, c. greiffenhagen, g. fairhurst, d. mcauley, digital economy all hands meeting, aberdeen, october 2012. 2012 refereed posters">
+  <span class="pub-year">2012</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Public Access WiFi Service (PAWS)</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, J. Crowcroft, M. Goulden, C. Greiffenhagen, G. Fairhurst, D. McAuley, Digital Economy All Hands Meeting, Aberdeen, October 2012.</p>
+    
+  </div>
+</li>
+  </ol>
+</section>
+
+<section class="pub-section" id="whitepaper" data-type="whitepaper">
+  <h2 class="section-heading">White papers and reports</h2>
+  <div class="divider"></div>
+  
+  
+  <ol class="pub-list">
+<li class="pub" data-search="minds, models &amp; markets research report, frugal ai hub, centre for india and global business, cambridge judge business school, july 2026. 2026 white papers and reports">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Minds, Models &amp; Markets</h3>
+    <p class="pub-cite">Research Report, Frugal AI Hub, Centre for India and Global Business, Cambridge Judge Business School, July 2026.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="applications of frugal ai in the fintech industry: measuring total cost of ownership and return on investment in real-time fraud detection white paper, cambridge judge business school, 2026. 2026 white papers and reports">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Applications of Frugal AI in the Fintech Industry: Measuring Total Cost of Ownership and Return on Investment in real-time fraud detection</h3>
+    <p class="pub-cite">White Paper, Cambridge Judge Business School, 2026.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="leadership in the age of ai: frugal ai: practical principles for leaders research report, cambridge judge business school, 2026. 2026 white papers and reports">
+  <span class="pub-year">2026</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Leadership in the Age of AI: Frugal AI: Practical Principles for Leaders</h3>
+    <p class="pub-cite">Research Report, Cambridge Judge Business School, 2026.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="accelerating a frugal ai ecosystem white paper, cambridge judge business school, 2025. 2025 white papers and reports">
+  <span class="pub-year">2025</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Accelerating a Frugal AI Ecosystem</h3>
+    <p class="pub-cite">White Paper, Cambridge Judge Business School, 2025.</p>
+    
+  </div>
+</li>
+  </ol>
+</section>
+
+<section class="pub-section" id="other" data-type="other">
+  <h2 class="section-heading">Other publications</h2>
+  <div class="divider"></div>
+  <p class="section-note">Technical reports, policy papers and extended abstracts.</p>
+  
+  <ol class="pub-list">
+<li class="pub" data-search="covid-19 platform for the new jersey government gov lab, 2021. 2021 other publications">
+  <span class="pub-year">2021</span>
+  <div class="pub-main">
+    <h3 class="pub-title">COVID-19 Platform for the New Jersey Government</h3>
+    <p class="pub-cite">Gov Lab, 2021.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="connecting the next four billion: strengthening the global response for universal internet access digital impact alliance, february 2017. 2017 other publications">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Connecting the Next Four Billion: Strengthening the Global Response for Universal Internet Access</h3>
+    <p class="pub-cite">Digital Impact Alliance, February 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="closing the access gap: innovation to accelerate universal internet adoption digital impact alliance, february 2017. 2017 other publications">
+  <span class="pub-year">2017</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Closing the Access Gap: Innovation to Accelerate Universal Internet Adoption</h3>
+    <p class="pub-cite">Digital Impact Alliance, February 2017.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="connecting the world from the sky: spatial discourses around internet access in the developing world ictd, june 2016. 2016 other publications">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Connecting the world from the sky: Spatial discourses around Internet access in the developing world</h3>
+    <p class="pub-cite">ICTD, June 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="satellites, balloons, solar planes &amp; phones: innovations in emerging market internet access? an industry overview digital impact alliance, january 2016. 2016 other publications">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Satellites, Balloons, Solar Planes &amp; Phones: Innovations in Emerging Market Internet Access? An Industry Overview</h3>
+    <p class="pub-cite">Digital Impact Alliance, January 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="scaling up bloom-filter-based source routing m. antikainen, l. wang, d. trossen, a. sathiaseelan, arxiv:1602.05853, 2016. 2016 other publications">
+  <span class="pub-year">2016</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Scaling up Bloom-filter-based Source Routing</h3>
+    <p class="pub-cite">M. Antikainen, L. Wang, D. Trossen, <strong>A. Sathiaseelan</strong>, <a href="https://arxiv.org/abs/1602.05853" target="_blank" rel="noopener">arXiv:1602.05853</a>, 2016.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="digital lives in ghana, kenya and uganda mastercard foundation, november 2015. 2015 other publications">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Digital lives in Ghana, Kenya and Uganda</h3>
+    <p class="pub-cite">MasterCard Foundation, November 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="do arabic weight loss mobile applications comply with evidence-based weight management guidelines? a. alnasser, a. sathiaseelan, a. al-khalifa, d. marais, annals of nutrition and metabolism, april 2015. 2015 other publications">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Do Arabic weight loss mobile applications comply with evidence-based weight management guidelines?</h3>
+    <p class="pub-cite">A. Alnasser, <strong>A. Sathiaseelan</strong>, A. Al-Khalifa, D. Marais, Annals of Nutrition and Metabolism, April 2015.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="towards an affordable internet access for everyone: the quest for enabling universal service commitment j. crowcroft, a. wolisz and a. sathiaseelan, dagstuhl seminar report, march 2015. coordinated the entire writing of the report. 2015 other publications">
+  <span class="pub-year">2015</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Towards an Affordable Internet Access for Everyone: The Quest for Enabling Universal Service Commitment</h3>
+    <p class="pub-cite">J. Crowcroft, A. Wolisz and <strong>A. Sathiaseelan</strong>, Dagstuhl Seminar Report, March 2015. Coordinated the entire writing of the report.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="researching global access to the internet for all (gaia) a. sathiaseelan, ietf journal, july 2014. 2014 other publications">
+  <span class="pub-year">2014</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Researching Global Access to the Internet for All (GAIA)</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, IETF Journal, July 2014.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="what do overweight saudi women want in a weight loss app? a. alnasser, a. sathiaseelan, a. al-khalifa, d. marais, 3rd american society of nutrition middle east congress (nutrition in health and disease), dubai, february 2014. 2014 other publications">
+  <span class="pub-year">2014</span>
+  <div class="pub-main">
+    <h3 class="pub-title">What Do Overweight Saudi Women Want in a Weight loss App?</h3>
+    <p class="pub-cite">A. Alnasser, <strong>A. Sathiaseelan</strong>, A. Al-Khalifa, D. Marais, 3rd American Society of Nutrition Middle East Congress (Nutrition in Health and Disease), Dubai, February 2014.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="information centric delay tolerant networking: an internet architecture for the challenged a. sathiaseelan, d. trossen, i. komnios, j. ott, j. crowcroft, computer laboratory technical report, ucam-cl-tr-841, september 2013. 2013 other publications">
+  <span class="pub-year">2013</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Information Centric Delay Tolerant Networking: An Internet Architecture for the Challenged</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong>, D. Trossen, I. Komnios, J. Ott, J. Crowcroft, Computer Laboratory Technical Report, UCAM-CL-TR-841, September 2013.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="do arabic weight loss mobile applications comply with evidence-based weight management guidelines? a. alnasser, a. sathiaseelan, a. al-khalifa, d. marais, iuns 20th international congress of nutrition, granada, september 2013. 2013 other publications">
+  <span class="pub-year">2013</span>
+  <div class="pub-main">
+    <h3 class="pub-title">Do Arabic weight loss mobile applications comply with evidence-based weight management guidelines?</h3>
+    <p class="pub-cite">A. Alnasser, <strong>A. Sathiaseelan</strong>, A. Al-Khalifa, D. Marais, IUNS 20th International Congress of Nutrition, Granada, September 2013.</p>
+    
+  </div>
+</li>
+<li class="pub" data-search="the free internet: a distant mirage or near reality? a. sathiaseelan and j. crowcroft, technical report, ucam-cl-tr-814, university of cambridge, february 2012. 2012 other publications">
+  <span class="pub-year">2012</span>
+  <div class="pub-main">
+    <h3 class="pub-title">The free Internet: a distant mirage or near reality?</h3>
+    <p class="pub-cite"><strong>A. Sathiaseelan</strong> and J. Crowcroft, Technical Report, UCAM-CL-TR-814, University of Cambridge, February 2012.</p>
+    
+  </div>
+</li>
+  </ol>
+</section>
+    <p class="empty" id="empty" hidden>No publications match your search. Try fewer words, or clear the filters.</p>
+  </div>
+</main>
+
+<footer>
+  © 2026 Dr. Arjuna Sathiaseelan · PhD, King's College London · Cambridge Judge Business School
+</footer>
+
+<script>
+(function () {
+  var chips = [].slice.call(document.querySelectorAll('.chip[data-type]'));
+  var award = document.getElementById('award-toggle');
+  var input = document.getElementById('q');
+  var status = document.getElementById('status');
+  var empty = document.getElementById('empty');
+  var sections = [].slice.call(document.querySelectorAll('.pub-section'));
+  var type = 'all', onlyAward = false;
+
+  function apply() {
+    var term = input.value.trim().toLowerCase();
+    var filtering = type !== 'all' || onlyAward || term !== '';
+    var shown = 0, sectionsShown = 0;
+
+    sections.forEach(function (sec) {
+      var typeOk = type === 'all' || type === sec.getAttribute('data-type');
+      var visible = 0;
+      [].forEach.call(sec.querySelectorAll('.pub'), function (li) {
+        var ok = typeOk &&
+          (!onlyAward || li.hasAttribute('data-award')) &&
+          (term === '' || li.getAttribute('data-search').indexOf(term) > -1);
+        li.hidden = !ok;
+        if (ok) visible++;
+      });
+      var roles = sec.querySelector('.roles');
+      var note = sec.querySelector('.section-note');
+      var showRoles = roles && typeOk && term === '' && !onlyAward;
+      if (roles) roles.hidden = !showRoles;
+      if (note) note.hidden = term !== '' || onlyAward;
+      sec.hidden = visible === 0 && !showRoles;
+      if (!sec.hidden) sectionsShown++;
+      shown += visible;
+    });
+
+    empty.hidden = sectionsShown !== 0;
+    if (!filtering) status.textContent = '';
+    else if (shown === 0) status.textContent = 'No matching publications.';
+    else status.textContent = shown + (shown === 1 ? ' publication' : ' publications');
+  }
+
+  function setType(t, updateHash) {
+    type = t;
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-type') === t)); });
+    if (updateHash && window.history && history.replaceState) {
+      history.replaceState(null, '', t === 'all' ? location.pathname + location.search : '#' + t);
+    }
+    apply();
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { setType(c.getAttribute('data-type'), true); });
+  });
+  award.addEventListener('click', function () {
+    onlyAward = !onlyAward;
+    award.setAttribute('aria-pressed', String(onlyAward));
+    apply();
+  });
+  input.addEventListener('input', apply);
+
+  var fromHash = location.hash.replace('#', '');
+  if (fromHash && chips.some(function (c) { return c.getAttribute('data-type') === fromHash; })) setType(fromHash, false);
+  else apply();
+})();
+</script>
+</body>
+</html>
