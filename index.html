@@ -742,6 +742,11 @@
 .talk-link { margin-top: auto; padding: 0.7rem 1.5rem; }
 @media (max-width: 960px) { .talk-cards { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .talks { padding: 4rem 2rem; } .talk-cards { grid-template-columns: 1fr; } }
+.news { background: var(--white); padding: 6rem; }
+.news .talk-card { background: var(--cream); }
+.news-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) { .news-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .news { padding: 4rem 2rem; } .news-cards { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -809,8 +814,8 @@
     </div>
     <div class="about-body">
       <p>Dr. Arjuna Sathiaseelan is a computer scientist, social entrepreneur and humanitarian technologist whose career has been defined by a single, consistent mission: ensuring that the internet and the opportunities it confers are accessible to every person on earth, regardless of geography, income or language.</p>
-      <p>At Cambridge Judge Business School, he co-leads the Space Economy Initiative, advancing affordable, inclusive and sustainable access to space, and serves as Technical Lead of the Frugal AI Hub, championing technologies that are lean, local and low-cost for communities in resource-constrained environments.</p>
-      <p>As CEO and Co-Founder of GAIUS Networks / Flipped.ai, a NYU spinout, Arjuna has built an AI-powered talent intelligence platform trusted by enterprises worldwide. He is also the Founder of the Saving Voices Initiative, applying open-source frugal AI to preserve endangered languages at risk of disappearing within a generation.</p>
+      <p>At Cambridge Judge Business School, he co-leads the Space Economy Initiative, advancing affordable, inclusive and sustainable access to space, and serves as Technical Lead of the Frugal AI Hub, championing technologies that are lean, local and low cost for communities in resource constrained environments.</p>
+      <p>As CEO and Co-Founder of GAIUS Networks / Flipped.ai, a NYU spinout, Arjuna has built an AI powered talent intelligence platform trusted by enterprises worldwide. He is also the Founder of the Saving Voices Initiative, applying open source frugal AI to preserve endangered languages at risk of disappearing within a generation.</p>
       <p>A recognised voice on global connectivity, he founded and chaired the IRTF Global Access to the Internet for All (GAIA) research group, influencing internet standardisation to be more inclusive and connecting over one million marginalised users to the internet through community network initiatives worldwide. His membership of the Internet Research Steering Group at the IETF placed him at the highest levels of global internet governance.</p>
       <p>Arjuna holds a PhD in Networking from King's College London (2005), an MSc in Computing and Internet Systems from King's College London (2001), and a Bachelor's in Computer Science and Engineering from NIT Trichy, India (2000).</p>
       <p>He was awarded the prestigious King's Distinguished Alumni International Impact Award (2026) and the Distinguished Alumni Achiever Award from NIT Trichy (2016).</p>
@@ -826,7 +831,7 @@
     </div>
     <div class="impact-highlight">
       <div class="impact-highlight-title">Language Preservation</div>
-      <div class="impact-highlight-desc">Building open-source frugal AI voice models for endangered languages, putting technology in the hands of the communities who speak them, not just those who can afford it.</div>
+      <div class="impact-highlight-desc">Building open source frugal AI voice models for endangered languages, putting technology in the hands of the communities who speak them, not just those who can afford it.</div>
     </div>
     <div class="impact-highlight">
       <div class="impact-highlight-title">Internet Standards</div>
@@ -834,11 +839,11 @@
     </div>
     <div class="impact-highlight">
       <div class="impact-highlight-title">Frugal Innovation</div>
-      <div class="impact-highlight-desc">Applying the philosophy of frugal innovation to AI: developing technologies designed to be affordable, open-source and sustainable for the communities they serve, not just the well-resourced.</div>
+      <div class="impact-highlight-desc">Applying the philosophy of frugal innovation to AI: developing technologies designed to be affordable, open source and sustainable for the communities they serve, not just the well resourced.</div>
     </div>
     <div class="impact-highlight">
       <div class="impact-highlight-title">Space Economy</div>
-      <div class="impact-highlight-desc">Applying frugal innovation to the space economy, advancing research and policy to make space-based infrastructure affordable, inclusive and accessible to emerging markets and underserved regions.</div>
+      <div class="impact-highlight-desc">Applying frugal innovation to the space economy, advancing research and policy to make space based infrastructure affordable, inclusive and accessible to emerging markets and underserved regions.</div>
     </div>
   </div>
 </section>
@@ -850,8 +855,8 @@
       <h2 class="section-heading">Powerful technology need not require powerful resources</h2>
       <div class="divider"></div>
       <div class="mission-body">
-        <p>Throughout his career, Arjuna has worked on problems that the commercial technology sector largely ignores, using methods specifically designed to be affordable, open-source and sustainable for the communities they serve.</p>
-        <p>This philosophy of frugal innovation holds that technologies should be lean, local and low-cost: designed from the outset for resource-constrained environments rather than retrofitted for them. It underpins his work at the Frugal AI Hub, the Saving Voices Initiative, and his two decades of research into universal internet access.</p>
+        <p>Throughout his career, Arjuna has worked on problems that the commercial technology sector largely ignores, using methods specifically designed to be affordable, open source and sustainable for the communities they serve.</p>
+        <p>This philosophy of frugal innovation holds that technologies should be lean, local and low cost: designed from the outset for resource constrained environments rather than retrofitted for them. It underpins his work at the Frugal AI Hub, the Saving Voices Initiative, and his two decades of research into universal internet access.</p>
         <p>Based in Cambridge and working across the Global South, Arjuna holds a conviction that technological progress must be inclusive to be meaningful, and that the communities most underserved by mainstream technology have the most to gain from it.</p>
       </div>
     </div>
@@ -870,7 +875,7 @@
     <div class="venture-card">
       <div class="venture-name">Flipped.ai</div>
       <div class="venture-role">CEO &amp; Co-Founder · NYU Spinout</div>
-      <p class="venture-desc">An AI-powered talent intelligence platform helping 300+ enterprises worldwide build, upskill and retain their workforce. Flipped.ai combines a proprietary course library with advanced AI to match talent with opportunity at scale.</p>
+      <p class="venture-desc">An AI powered talent intelligence platform helping 300+ enterprises worldwide build, upskill and retain their workforce. Flipped.ai combines a proprietary course library with advanced AI to match talent with opportunity at scale.</p>
       <a href="https://www.flipped.ai" class="venture-link" target="_blank">Visit flipped.ai →</a>
     </div>
     <div class="venture-card gold-top">
@@ -882,19 +887,19 @@
     <div class="venture-card teal-top">
       <div class="venture-name">Frugal AI Hub</div>
       <div class="venture-role">Technical Lead · Cambridge Judge Business School</div>
-      <p class="venture-desc">Driving research and practice around frugal AI: deploying artificial intelligence in low-resource environments to generate the greatest social and economic impact. The hub connects academia, industry and development organisations around accessible, efficient AI systems.</p>
+      <p class="venture-desc">Driving research and practice around frugal AI: deploying artificial intelligence in low resource environments to generate the greatest social and economic impact. The hub connects academia, industry and development organisations around accessible, efficient AI systems.</p>
       <a href="https://www.frugalai.org" class="venture-link" target="_blank">Visit frugalai.org →</a>
     </div>
     <div class="venture-card">
       <div class="venture-name">Saving Voices Initiative</div>
       <div class="venture-role">Founder · savingvoices.org</div>
-      <p class="venture-desc">Co-founded with Dr Sarbani Banerjee Belur, the Saving Voices Initiative applies frugal, open-source artificial intelligence to the urgent challenge of indigenous language preservation. Of the world's approximately 7,000 languages, more than half are endangered. The communities that speak them typically lack access to the commercial AI infrastructure that supports better-resourced languages. Saving Voices builds voice models designed to function in resource-constrained environments so that the technology can be owned and used by the communities themselves.</p>
+      <p class="venture-desc">Co-founded with Dr Sarbani Banerjee Belur, the Saving Voices Initiative applies frugal, open source artificial intelligence to the urgent challenge of indigenous language preservation. Of the world's approximately 7,000 languages, more than half are endangered. The communities that speak them typically lack access to the commercial AI infrastructure that supports better resourced languages. Saving Voices builds voice models designed to function in resource constrained environments so that the technology can be owned and used by the communities themselves.</p>
       <a href="https://www.savingvoices.org" class="venture-link" target="_blank">Visit savingvoices.org →</a>
     </div>
     <div class="venture-card gold-top">
       <div class="venture-name">GAIA Research Group</div>
       <div class="venture-role">Founder &amp; Chair · IRTF (2014–2018)</div>
-      <p class="venture-desc">Founded and chaired the Internet Research Task Force's Global Access to the Internet for All (GAIA) Research Group, a unique multi-stakeholder body bringing together industry, academia and NGOs to address the structural barriers to universal connectivity. Under his leadership, GAIA influenced internet standardisation to be more inclusive, contributed to connecting over one million marginalised users through community network initiatives worldwide, and placed the challenge of digital inclusion at the heart of global internet governance. His membership of the Internet Research Steering Group at the IETF represented the highest levels of international standards leadership.</p>
+      <p class="venture-desc">Founded and chaired the Internet Research Task Force's Global Access to the Internet for All (GAIA) Research Group, a unique multistakeholder body bringing together industry, academia and NGOs to address the structural barriers to universal connectivity. Under his leadership, GAIA influenced internet standardisation to be more inclusive, contributed to connecting over one million marginalised users through community network initiatives worldwide, and placed the challenge of digital inclusion at the heart of global internet governance. His membership of the Internet Research Steering Group at the IETF represented the highest levels of international standards leadership.</p>
     </div>
   </div>
 </section>
@@ -921,7 +926,7 @@
       <a class="btn-dark talk-link" href="https://www.sarjuna.org/spaceeconomy/kcl.html" target="_blank" rel="noopener">View talk</a>
     </article>
     <article class="talk-card">
-      <p class="pub-card-meta">The IET · 2026</p>
+      <p class="pub-card-meta">The IET · March 2026</p>
       <h3 class="pub-card-title">Frugal AI: Building Sustainable and Accessible AI Solutions</h3>
       <p class="pub-card-venue">Talk to the Institution of Engineering and Technology (IET) on affordable, open and sustainable AI.</p>
       <a class="btn-dark talk-link" href="Frugal-AI-IET-2026.pdf" target="_blank" rel="noopener">View talk</a>
@@ -931,6 +936,56 @@
       <h3 class="pub-card-title">An Internet for the Masses, by the Masses</h3>
       <p class="pub-card-venue">Center for Research on Computation and Society (CRCS), Harvard John A. Paulson School of Engineering and Applied Sciences.</p>
       <a class="btn-dark talk-link" href="https://crcs.seas.harvard.edu/event/arjuna-sathiaseelan-internet-masses-masses" target="_blank" rel="noopener">View talk</a>
+    </article>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <p class="section-label">In the media</p>
+  <h2 class="section-heading">News</h2>
+  <div class="divider"></div>
+  <div class="talk-cards news-cards">
+    <article class="talk-card">
+      <p class="pub-card-meta">Business Weekly</p>
+      <h3 class="pub-card-title">Cambridge can be hub for space economy, say speakers at inaugural workshop</h3>
+      <p class="pub-card-venue">Coverage of the inaugural Space Economy and Frontier Markets Workshop at Cambridge Judge Business School.</p>
+      <a class="btn-dark talk-link" href="https://www.businessweekly.co.uk/posts/cambridge-can-be-hub-for-space-economy-say-speakers-at-inaugural-workshop" target="_blank" rel="noopener">Read article</a>
+    </article>
+    <article class="talk-card">
+      <p class="pub-card-meta">King's College London · 20 July 2026</p>
+      <h3 class="pub-card-title">Connecting the next three billion users to the internet was a fundamental problem, and I'm proud to have been part of the solution</h3>
+      <p class="pub-card-venue">A King's alumni profile on expanding internet access, frugal AI and the space economy.</p>
+      <a class="btn-dark talk-link" href="https://www.kcl.ac.uk/connecting-the-next-three-billion-users-to-the-internet-was-a-fundamental-problem-and-im-proud-to-have-been-part-of-the-solutionconnecting-the-next-three-billion-users-to-the-internet" target="_blank" rel="noopener">Read article</a>
+    </article>
+    <article class="talk-card">
+      <p class="pub-card-meta">Cambridge Judge Business School · 20 July 2026</p>
+      <h3 class="pub-card-title">Paper calls for satellite ceiling linked to brightness</h3>
+      <p class="pub-card-venue">A policy paper arguing for a cap on low Earth orbit satellites tied to their brightness.</p>
+      <a class="btn-dark talk-link" href="https://www.jbs.cam.ac.uk/2026/paper-calls-for-satellite-ceiling-linked-to-brightness/" target="_blank" rel="noopener">Read article</a>
+    </article>
+    <article class="talk-card">
+      <p class="pub-card-meta">Good in Progress · 16 July 2026</p>
+      <h3 class="pub-card-title">The Cambridge technologist who built a $50 device to save a language with no written script</h3>
+      <p class="pub-card-venue">How the Saving Voices Initiative built an offline speech model for the Soliga community.</p>
+      <a class="btn-dark talk-link" href="https://goodinprogress.org/stories/saving-voices-soliga" target="_blank" rel="noopener">Read article</a>
+    </article>
+    <article class="talk-card">
+      <p class="pub-card-meta">Cambridge Judge Business School · 25 June 2026</p>
+      <h3 class="pub-card-title">SpaceX's $1.8 trillion IPO: what the valuation reveals</h3>
+      <p class="pub-card-venue">What a research paper on SpaceX's valuation shows about Starlink, Starship and orbital AI computing.</p>
+      <a class="btn-dark talk-link" href="https://www.jbs.cam.ac.uk/2026/spacexs-1-8-trillion-ipo-what-the-valuation-reveals/" target="_blank" rel="noopener">Read article</a>
+    </article>
+    <article class="talk-card">
+      <p class="pub-card-meta">King's College London · 26 May 2026</p>
+      <h3 class="pub-card-title">2026 King's Distinguished Alumni Award winners announced</h3>
+      <p class="pub-card-venue">Announcement of the 2026 King's Distinguished Alumni Award winners.</p>
+      <a class="btn-dark talk-link" href="https://www.kcl.ac.uk/news/2026-kings-distinguished-alumni-award-winners-announced" target="_blank" rel="noopener">Read article</a>
+    </article>
+    <article class="talk-card">
+      <p class="pub-card-meta">Rest of World · 2 April 2026</p>
+      <h3 class="pub-card-title">Nations priced out of Big AI are building with frugal models</h3>
+      <p class="pub-card-venue">Feature on countries building smaller, locally controlled AI models, including the Soliga speech model.</p>
+      <a class="btn-dark talk-link" href="https://restofworld.org/2026/frugal-ai-big-tech/" target="_blank" rel="noopener">Read article</a>
     </article>
   </div>
 </section>
