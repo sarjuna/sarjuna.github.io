@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="An impact assessment model for the 150 MW anchor data centre of the Arivagam AI City in Tamil Nadu: power, water, the power bill, an impact ledger and a tender checklist.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arivagam Data Centre Impact Assessment</title>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#EDF0EA; --surface:#F8FAF6; --surface-2:#E3E8E0; --line:#CBD3C7; --line-soft:#DCE2D8;
+  --ink:#14231F; --ink-2:#44544F; --ink-3:#6B7A74;
+  --accent:#0F7B5F; --accent-soft:#D3EADF; --accent-ink:#0A5A45;
+  --sun:#C9831A; --sun-soft:#F4E3C4; --water:#2A6F97; --water-soft:#D5E5EF;
+  --grid:#6F6A86; --grid-soft:#E2E0EC;
+  --good:#1F8A4C; --warn:#B7791F; --bad:#B5452F; --bad-soft:#F3DCD5;
+  --shadow:0 1px 0 rgba(20,35,31,.04),0 8px 24px -12px rgba(20,35,31,.18);
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0D1513; --surface:#141E1B; --surface-2:#1B2723; --line:#2C3A35; --line-soft:#22302B;
+    --ink:#E3ECE7; --ink-2:#B3C1BB; --ink-3:#83938C;
+    --accent:#3CC39A; --accent-soft:#163A2F; --accent-ink:#7FE0C0;
+    --sun:#E8A640; --sun-soft:#3A2C12; --water:#5FA6D1; --water-soft:#15303F;
+    --grid:#A29CC4; --grid-soft:#27253A;
+    --good:#4CC27F; --warn:#E0A43E; --bad:#E27A61; --bad-soft:#3A1E17;
+    --shadow:0 1px 0 rgba(0,0,0,.2),0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0D1513; --surface:#141E1B; --surface-2:#1B2723; --line:#2C3A35; --line-soft:#22302B;
+  --ink:#E3ECE7; --ink-2:#B3C1BB; --ink-3:#83938C;
+  --accent:#3CC39A; --accent-soft:#163A2F; --accent-ink:#7FE0C0;
+  --sun:#E8A640; --sun-soft:#3A2C12; --water:#5FA6D1; --water-soft:#15303F;
+  --grid:#A29CC4; --grid-soft:#27253A;
+  --good:#4CC27F; --warn:#E0A43E; --bad:#E27A61; --bad-soft:#3A1E17;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 10px 28px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:clamp(16px,3vw,36px)}
+a{color:var(--accent-ink)}
+h1,h2,h3{text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.num{font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.brand svg{flex:none}
+.bar nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.bar nav a{font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.bar nav a:hover{background:var(--surface-2);color:var(--ink)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line);border-radius:4px;color:var(--ink-3);white-space:nowrap}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,5vw,64px) 28px}
+.hero h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(40px,4.9vw,68px);line-height:.92;letter-spacing:.005em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lede{font-size:17px;color:var(--ink-2);max-width:54ch;margin:20px 0 0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13px;color:var(--ink-3)}
+.hero .meta b{color:var(--ink);font-weight:600}
+.schematic{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 14px 8px;position:relative}
+.schematic .cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 4px 6px}
+.schematic svg{display:block;width:100%;height:auto}
+.flow{fill:none;stroke-linecap:round}
+.flow.anim{stroke-dasharray:2 10;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@media (prefers-reduced-motion: reduce){.flow.anim{animation:none}}
+
+/* mode switch */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:8px 28px}
+.mode{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s,background .15s}
+.mode:hover{border-color:var(--ink-3)}
+.mode[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.mode .k{grid-row:span 2;font-family:var(--display);font-weight:800;font-size:28px;line-height:1;text-transform:uppercase;color:var(--accent-ink);min-width:88px}
+.mode .t{font-weight:700;font-size:15px}
+.mode .d{font-size:13px;color:var(--ink-2)}
+.mode:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* workbench */
+.bench{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
+.sheet{position:sticky;top:calc(env(safe-area-inset-top,0px) + 74px);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;max-height:calc(100vh - 96px);overflow:auto}
+.sheet h2{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.sheet .site{font-size:13px;color:var(--ink-2);margin:4px 0 12px}
+.grp{border-top:1px solid var(--line-soft);padding-block:12px 4px}
+.grp>.eyebrow{margin-bottom:8px;display:block}
+.ctl{display:grid;gap:4px;margin-bottom:14px}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctl label{font-size:13px;font-weight:600}
+.ctl output{font-family:var(--mono);font-size:12.5px;color:var(--accent-ink);background:var(--accent-soft);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.ctl .hint{font-size:11.5px;color:var(--ink-3);line-height:1.35}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--accent) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--accent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;background:transparent;padding:6px 4px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.sheet .acts{display:flex;gap:8px;padding-block:6px 12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+.outs{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kpi{background:var(--surface);padding:14px 16px 14px;display:grid;gap:2px;align-content:start;min-width:0;overflow-wrap:anywhere}
+.kpi .l{font-size:12px;font-weight:600;color:var(--ink-2)}
+.kpi .v{font-family:var(--display);font-weight:700;font-size:38px;line-height:1.05;letter-spacing:.01em}
+.kpi .v small{font-family:var(--body);font-size:13px;font-weight:600;color:var(--ink-3);margin-left:4px;letter-spacing:0}
+.kpi .r{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.kpi .dl{font-family:var(--mono);font-size:11.5px;font-weight:600}
+.dl.up{color:var(--bad)} .dl.down{color:var(--good)} .dl.flat{color:var(--ink-3)}
+.dl.upg{color:var(--good)} .dl.downb{color:var(--bad)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.panel header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.panel h3{font-family:var(--display);font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+.panel .sub{font-size:13.5px;color:var(--ink-2);margin-top:4px;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.chart{width:100%;overflow-x:auto}
+.chart svg{display:block;width:100%;height:auto;min-width:420px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.chip.ok{background:var(--accent-soft);color:var(--accent-ink)}
+.chip.warn{background:var(--sun-soft);color:var(--warn)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.flags{display:flex;flex-wrap:wrap;gap:6px}
+
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th,.t td{padding:7px 8px;border-bottom:1px solid var(--line-soft);text-align:right;white-space:nowrap}
+.t th:first-child,.t td:first-child{text-align:left;white-space:normal}
+.t thead th{font-size:11px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.t tr.tot td{font-weight:700;border-top:1px solid var(--line)}
+.t td.neg{color:var(--bad)}
+.tw{overflow-x:auto}
+
+.ledger{display:grid;gap:2px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.lrow:last-child{border-bottom:0}
+.lrow .dom{font-weight:700;font-size:13px;text-align:center}
+.lrow .dom small{display:block;font-family:var(--mono);font-weight:500;font-size:11px;color:var(--ink-3);margin-top:2px}
+.side{display:grid;gap:4px}
+.side.h{justify-items:end;text-align:right}
+.barw{height:12px;width:100%;background:var(--surface-2);border-radius:3px;position:relative;overflow:hidden}
+.barw span{position:absolute;top:0;bottom:0;border-radius:3px;transition:width .35s ease}
+.side.h .barw span{right:0;background:var(--bad)}
+.side.b .barw span{left:0;background:var(--good)}
+.side p{margin:0;font-size:12px;color:var(--ink-2);line-height:1.35}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.lhead span:first-child{text-align:right} .lhead span:nth-child(2){text-align:center}
+
+.check{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface)}
+.check .ic{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:12px}
+.check .ic.bad{background:var(--bad-soft);color:var(--bad)} .check .ic.warn{background:var(--sun-soft);color:var(--warn)} .check .ic.ok{background:var(--accent-soft);color:var(--accent-ink)}
+.check b{display:block;font-size:13.5px}
+.check span{font-size:12.5px;color:var(--ink-2)}
+
+.method{padding-block:48px 24px}
+.method h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(34px,4.2vw,54px);line-height:.95}
+.mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+.mcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mcard .n{font-family:var(--display);font-weight:800;font-size:34px;color:var(--accent);line-height:1}
+.mcard h4{margin:6px 0 4px;font-size:14.5px}
+.mcard p{margin:0;font-size:12.5px;color:var(--ink-2)}
+.mcard code{display:block;margin-top:10px;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--ink-2);background:var(--surface-2);padding:8px;border-radius:6px;white-space:pre-wrap}
+.data{margin-top:28px}
+.note{font-size:12.5px;color:var(--ink-3);max-width:90ch}
+footer{border-top:1px solid var(--line);padding-block:22px 36px;margin-top:28px;font-size:12.5px;color:var(--ink-3)}
+.sep{height:1px;background:var(--line-soft);margin:14px 0}
+.stack{display:grid;gap:10px}
+.mini{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line-soft)}
+.mini:last-child{border-bottom:0}
+.mini b{font-family:var(--mono);font-weight:600;font-size:12.5px}
+.gauge{height:10px;background:var(--surface-2);border-radius:5px;position:relative;overflow:hidden;margin-top:6px}
+.gauge span{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:5px;transition:width .3s}
+
+@media (max-width:1080px){
+  .bench{grid-template-columns:minmax(0,1fr)}
+  .sheet{position:static;max-height:none}
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .modes{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:minmax(0,1fr)}
+  .kpi .v{font-size:32px}
+  .lrow,.lhead{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:8px}
+  .mgrid{grid-template-columns:1fr}
+  .bar nav{display:none}
+  .brand{font-size:18px}
+}
+</style>
+
+</head>
+<body>
+<style>
+.modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mode .k{font-size:24px;min-width:0}
+.mode{grid-template-columns:1fr}
+.mode .k{grid-row:auto}
+@media (max-width:860px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ctx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:4px}
+.ctx div{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.ctx b{display:block;font-family:var(--display);font-size:24px;font-weight:700;line-height:1.1}
+.ctx span{font-size:12px;color:var(--ink-2)}
+@media (max-width:860px){.ctx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.src{font-size:11px;font-family:var(--mono);color:var(--ink-3);margin-left:4px}
+@media (max-width:560px){.brand{white-space:normal;font-size:16px;line-height:1.1}.bar .tag{display:none}.bar .wrap{height:auto;min-height:58px;padding-block:8px}.chip{white-space:normal}}
+</style>
+<div class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="2" width="20" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="7" y1="8" x2="19" y2="8" stroke="var(--accent)" stroke-width="2"/><line x1="7" y1="13" x2="19" y2="13" stroke="currentColor" stroke-width="2"/><line x1="7" y1="18" x2="14" y2="18" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="1.6" fill="var(--sun)"/></svg>
+      Arivagam Data Centre Impact Assessment
+    </div>
+    <span class="tag">Policy paper values</span>
+    <nav aria-label="Sections">
+      <a href="#model">Model</a><a href="#energy">Energy &amp; water</a><a href="#money">Power bill</a><a href="#impact">Impact ledger</a><a href="#checklist">Checklist</a><a href="#method">Method</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Planning and impact model · Arivagam AI City, Tamil Nadu</div>
+      <h1>Arivagam data centre: <em>energy, water and impact</em> assessment</h1>
+      <p class="lede">An assessment of Arivagam’s 150 MW anchor data centre, using the Community Data Centre Builder method: power over the day, water on site and at power stations, the electricity bill, and who gains and who bears the cost. The city around it comes from the same model as the Arivagam policy paper, so the two always agree.</p>
+      <div class="meta"><span><b>1</b> data centre</span><span><b>4</b> city designs</span><span><b>8</b> impact domains</span><span>Viewpoint: Tamil Nadu as host and planner</span></div>
+    </div>
+    <figure class="schematic" style="margin:0">
+      <div class="cap"><span class="eyebrow">Arivagam data centre · live</span><span class="tag">live</span></div>
+      <svg id="schem" viewBox="0 0 600 380" role="img" aria-label="Live schematic of energy, water and benefit flows for the Arivagam data centre"></svg>
+    </figure>
+  </section>
+
+  <div class="modes" role="group" aria-label="City design around the data centre" id="designs"></div>
+
+  <section class="bench" id="model">
+    <aside class="sheet" id="sheet" aria-label="Inputs"></aside>
+    <div class="outs">
+      <div class="kpis" id="kpis"></div>
+
+      <section class="panel" id="city">
+        <header><div><h3>The city around it</h3><p class="sub" id="citySub"></p></div><div class="flags" id="cityFlags"></div></header>
+        <div class="ctx" id="ctx"></div>
+      </section>
+
+      <section class="panel" id="energy">
+        <header>
+          <div><h3>Energy &amp; water</h3><p class="sub" id="eSub"></p></div>
+          <div class="flags" id="eFlags"></div>
+        </header>
+        <div class="two">
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px">Supply over an average day · MW</div>
+            <div class="chart" id="chartDay"></div>
+            <div class="legend"><span><i style="background:var(--ink)"></i>Load</span><span><i style="background:var(--sun);opacity:.7"></i>Solar used</span><span><i style="background:var(--accent);opacity:.6"></i>Battery</span><span><i style="background:var(--grid);opacity:.5"></i>Grid</span><span><i style="background:var(--sun);opacity:.35"></i>Solar output (dashed)</span></div>
+          </div>
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px">Water by month · ML</div>
+            <div class="chart" id="chartWater"></div>
+            <div class="legend"><span><i style="background:var(--water)"></i>Direct, cooling on site</span><span><i style="background:var(--grid);opacity:.5"></i>Indirect, at power stations</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="money">
+        <header>
+          <div><h3>Power and water bill · 20 years</h3><p class="sub" id="mSub"></p></div>
+          <div class="flags" id="mFlags"></div>
+        </header>
+        <div class="chart" id="chartMoney"></div>
+        <div class="legend" style="margin-top:6px"><span><i style="background:var(--good);opacity:.75"></i>Saving on an all grid supply</span><span><i style="background:var(--bad);opacity:.75"></i>Extra cost</span><span><i style="background:var(--ink)"></i>Cumulative</span></div>
+        <div class="sep"></div>
+        <div class="two">
+          <div class="tw" id="stmt"></div>
+          <div class="stack" id="side"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="impact">
+        <header>
+          <div><h3>Impact ledger</h3><p class="sub">Gains and burdens side by side for each domain, scored 0 to 5 from the model outputs. The note under each bar says who receives it.</p></div>
+          <div class="legend"><span><i style="background:var(--bad)"></i>Burden</span><span><i style="background:var(--good)"></i>Benefit</span></div>
+        </header>
+        <div class="lhead"><span>Burden · who bears it</span><span>Domain</span><span>Benefit · who gains</span></div>
+        <div class="ledger" id="ledger"></div>
+      </section>
+
+      <section class="panel" id="checklist">
+        <header><div><h3>Tender checklist</h3><p class="sub">Conditions to write into the data centre tender and lease, drawn from the policy paper and from the current scenario.</p></div></header>
+        <ul class="check" id="checks"></ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <div class="eyebrow">How the model works</div>
+    <h2>Five modules, one chain</h2>
+    <p class="note" style="font-size:14px;color:var(--ink-2);margin-top:10px">Each module is a set of plain calculations with every coefficient visible. The city around the data centre is worked out by the Arivagam scenario model, with the data centre’s size, PUE and cooling passed into it, so its share of the city’s water and energy is always consistent.</p>
+    <div class="mgrid">
+      <div class="mcard"><div class="n">1</div><h4>City &amp; demand</h4><p>The chosen design sets floor space, people and the city’s own water and energy.</p><code>city = Arivagam model(design, MW, PUE, WUE)</code></div>
+      <div class="mcard"><div class="n">2</div><h4>Technical design</h4><p>IT load, load factor, PUE and the way heat is rejected.</p><code>facility_MWh = MW × 24 × load × PUE</code></div>
+      <div class="mcard"><div class="n">3</div><h4>Energy &amp; water</h4><p>Solar and battery over an hourly day, grid draw, emissions, water on site and at power stations.</p><code>solar_MWp = MWh/day × share ÷ 4
+water = IT_MWh×WUE + grid_MWh×2.2</code></div>
+      <div class="mcard"><div class="n">4</div><h4>Power bill</h4><p>Grid and renewable prices and the water price over 20 years. All solar generated is paid for, used or not.</p><code>saving = all_grid_bill − bill</code></div>
+      <div class="mcard"><div class="n">5</div><h4>Impact ledger</h4><p>Eight domains scored for benefit and burden, with a checklist for the tender.</p><code>score = f(outputs, city context)</code></div>
+    </div>
+
+    <div class="data panel" style="margin-top:24px">
+      <header><div><h3>Inputs and their basis</h3><p class="sub">Values marked Paper come from the Arivagam policy paper. Values marked Sample are typical published figures carried over from the Builder and must be replaced with local data before any decision.</p></div></header>
+      <div class="tw">
+      <table class="t">
+        <thead><tr><th>Coefficient</th><th>Value</th><th>Basis</th></tr></thead>
+        <tbody>
+          <tr><td>IT load and floor</td><td>150 MW · 0.5 kW/m²</td><td style="text-align:left;white-space:normal">Paper. Assumed for modelling, the size being for the Government to fix. 0.5 kW per m² is our judgement for the whole building</td></tr>
+          <tr><td>PUE</td><td>1.3 base · 1.2 best</td><td style="text-align:left;white-space:normal">Paper. Infocomm Media Development Authority (2024) target, and 1.2 as the tender target for liquid cooled halls</td></tr>
+          <tr><td>Cooling water</td><td>0.2 · 1.55 · close to 0 L/kWh</td><td style="text-align:left;white-space:normal">Paper. Our design target for dry or hybrid heat rejection, evaporative from Higgins (2026), and sealed loops</td></tr>
+          <tr><td>Solar</td><td>4 kWh/kWp a day · 4.5 acres/MWp</td><td style="text-align:left;white-space:normal">Paper. Our assumptions, to be confirmed for the chosen supply</td></tr>
+          <tr><td>Electricity prices</td><td>₹7.50 grid · ₹4.50 renewable</td><td style="text-align:left;white-space:normal">Paper. Indicative, to be checked with TNERC tariffs. Any battery is taken as included in the renewable price</td></tr>
+          <tr><td>Bulk water price</td><td>₹100/kL</td><td style="text-align:left;white-space:normal">Paper. Assumed pending a quote from Chennai Metrowater</td></tr>
+          <tr><td>Waste heat for water from air</td><td>80% liquid cooled · 0.9 kWh of heat per litre</td><td style="text-align:left;white-space:normal">Paper. Our assumption, from supplier figures. 5% of liquid cooled heat gives about 160 kL a day (Phase 2)</td></tr>
+          <tr><td>Grid carbon intensity</td><td>0.71 tCO₂/MWh</td><td style="text-align:left;white-space:normal">Sample. National average grid factor for India, to be checked against the current CEA figure</td></tr>
+          <tr><td>Water intensity of grid power</td><td>2.2 L/kWh</td><td style="text-align:left;white-space:normal">Sample. Coal heavy generation mix</td></tr>
+          <tr><td>Grid price rise</td><td>3% a year</td><td style="text-align:left;white-space:normal">Sample. Renewable price held fixed under a long contract that covers solar and storage</td></tr>
+          <tr><td>Monthly cooling water</td><td>Higher April to June</td><td style="text-align:left;white-space:normal">Sample shape for Chennai’s hot months, to be replaced with site weather data</td></tr>
+          <tr><td>Jobs</td><td>0.45 per MW + 10 permanent · 12 per MW at construction peak</td><td style="text-align:left;white-space:normal">Sample. Builder coefficients for large campuses</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note" style="margin-top:12px">The paper models the data centre at full load all year, so its figures are an upper bound. Hourly matching here uses one average day with a flat load and a clear sky solar shape, so it is a screening figure. Seasonal and cloudy days would lower it.</p>
+    </div>
+  </section>
+
+  <footer>Arivagam Data Centre Impact Assessment · draft for discussion, built on the Community Data Centre Builder method. Draws on the policy paper “Arivagam AI City land use, water and a policy for water from air” by Dr. R. Kumar and Dr. Arjuna Sathiaseelan. Values marked Sample are illustrative.</footer>
+</main>
+
+<script>
+/* Arivagam scenario model: the calculations behind the page.
+   Kept apart from the drawing code so the same file can be tested on its own.
+   It follows the model behind the policy paper "Arivagam AI City: land use, water and a
+   policy for water from air" (December 2026): floor space from FSI and land use, people from
+   floor space per person, water by user, rain storage over two years (sequent peak),
+   water from air by phase, costs over the life of the equipment, and energy by user from
+   the BEE star labels. With the paper's assumptions it gives the paper's figures. */
+(function (root) {
+  'use strict';
+
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+  var DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  // IMD climatological normals 1991 to 2020, Chennai (Nungambakkam), mm
+  var CHENNAI_RAIN = [16.2, 5.5, 2.2, 14.1, 43.0, 58.8, 101.7, 132.8, 146.2, 300.3, 373.6, 182.4];
+  var M2_PER_ACRE = 4046.86;
+  var SQFT_PER_M2 = 10.7639;
+  var HA_PER_ACRE = 0.40469;
+
+  // Land use shares in Table 2 of the paper.
+  var PLANS = {
+    100: { landRes: 23, landOffice: 28, landDC: 14, landRetail: 10, landPublic: 0, landParks: 10, landSports: 0, landWater: 0, landRoads: 15 },
+    1000: { landRes: 32, landOffice: 19, landDC: 3, landRetail: 4, landPublic: 8, landParks: 10, landSports: 3, landWater: 9, landRoads: 12 }
+  };
+  var DESIGNS = [
+    { id: 0, label: '100 acres, FSI 3.50', short: '100 ac, 3.50', acres: 100, fsi: 3.5 },
+    { id: 1, label: '100 acres, FSI 4.875', short: '100 ac, 4.875', acres: 100, fsi: 4.875 },
+    { id: 2, label: '1,000 acres, FSI 3.50', short: '1,000 ac, 3.50', acres: 1000, fsi: 3.5 },
+    { id: 3, label: '1,000 acres, FSI 4.875', short: '1,000 ac, 4.875', acres: 1000, fsi: 4.875 }
+  ];
+  var LAND_IDS = ['landRes', 'landOffice', 'landDC', 'landRetail', 'landPublic', 'landParks', 'landSports', 'landWater', 'landRoads'];
+
+  var GROUPS = [
+    { id: 'site', label: 'Site, floor space and people' },
+    { id: 'land', label: 'Land use (% of site)' },
+    { id: 'use', label: 'Water use' },
+    { id: 'rain', label: 'Rain, storage and reuse' },
+    { id: 'dc', label: 'Data centre' },
+    { id: 'energy', label: 'Building energy (BEE star labels)' },
+    { id: 'power', label: 'Solar power and electricity prices' },
+    { id: 'awg', label: 'Water from air' },
+    { id: 'cost', label: 'Costs of water from air' }
+  ];
+
+  // kind: Rule (planning law), Standard (Indian norm), Data (official figures),
+  // Published (study or guidance), Indicative (to be checked), Assumption (our judgement,
+  // to be confirmed), Unverified (supplier claim). Labels follow Table 18 of the paper.
+  function I(o) { return o; }
+  var INPUTS = [
+    I({ id: 'siteAcres', group: 'site', label: 'Site area', unit: 'acres', def: 1000, min: 10, max: 20000, dp: 0, kind: 'Assumption', basis: 'The two sizes studied are 100 and 1,000 acres. Choosing a design sets the land use split for that size.', lever: { min: 50, max: 2000, step: 10 } }),
+    I({ id: 'fsi', group: 'site', label: 'Floor space index (FSI)', unit: 'ratio', def: 3.5, min: 0.5, max: 10, dp: 3, kind: 'Rule', basis: 'TNCDBR 2019 Rules 39 and 49: 3.25 normally permissible on an 18 m road, up to 4.875 with premium FSI. FSI is counted on the site less public roads and water bodies.', lever: { min: 1, max: 6, step: 0.125 } }),
+    I({ id: 'm2Res', group: 'site', label: 'Floor space per resident', unit: 'm²', def: 30, min: 5, max: 200, dp: 1, kind: 'Assumption', basis: 'Our judgement. Equal to a flat of about 90 m² for three people, including common areas and circulation.' }),
+    I({ id: 'm2Office', group: 'site', label: 'Office floor space per worker', unit: 'm²', def: 12, min: 2, max: 100, dp: 1, kind: 'Assumption', basis: 'Our judgement. Close to the National Building Code occupant load of 10 m², with an allowance for circulation.' }),
+    I({ id: 'm2RetailW', group: 'site', label: 'Retail floor space per worker', unit: 'm²', def: 30, min: 2, max: 500, dp: 1, kind: 'Assumption', basis: 'Our judgement. Retail is 4 to 10% of the land (Table 2), so the results are not sensitive to this value.' }),
+    I({ id: 'm2RetailV', group: 'site', label: 'Retail floor space per daily visitor', unit: 'm²', def: 10, min: 1, max: 500, dp: 1, kind: 'Assumption', basis: 'Our judgement. Retail is 4 to 10% of the land (Table 2), so the results are not sensitive to this value.' }),
+    I({ id: 'm2Public', group: 'site', label: 'Public floor space per student or user', unit: 'm²', def: 15, min: 1, max: 200, dp: 1, kind: 'Assumption', basis: 'Our judgement, for schools, clinics and civic buildings on 1,000 acres.' }),
+    I({ id: 'publicFsi', group: 'site', label: 'FSI on public and semi public land', unit: 'ratio', def: 1.5, min: 0, max: 10, dp: 2, kind: 'Assumption', basis: 'Our judgement. Schools, clinics and civic buildings are usually low rise, so their FSI is set well below the rest of the site.' }),
+
+    I({ id: 'landRes', group: 'land', label: 'Residential', unit: '% of site', pct: true, def: 32, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Table 2: URDPFI (2015) shares, adjusted for a city whose main purpose is employment. 23% on 100 acres.' }),
+    I({ id: 'landOffice', group: 'land', label: 'Offices, research and laboratories', unit: '% of site', pct: true, def: 19, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Table 2. 28% on 100 acres.' }),
+    I({ id: 'landDC', group: 'land', label: 'Data centre', unit: '% of site', pct: true, def: 3, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Table 2. 14% on 100 acres. Not used in the floor space sums, since the data centre floor is set by its IT load.' }),
+    I({ id: 'landRetail', group: 'land', label: 'Retail, hospitality and health', unit: '% of site', pct: true, def: 4, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Table 2. 10% on 100 acres.' }),
+    I({ id: 'landPublic', group: 'land', label: 'Public and semi public', unit: '% of site', pct: true, def: 8, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Table 2. None on 100 acres, where schools and clinics nearby are shared.' }),
+    I({ id: 'landParks', group: 'land', label: 'Parks and open space reservation', unit: '% of site', pct: true, def: 10, min: 0, max: 100, dp: 1, kind: 'Rule', basis: 'TNCDBR Rule 41 reserves 10% as open space.' }),
+    I({ id: 'landSports', group: 'land', label: 'Sports grounds', unit: '% of site', pct: true, def: 3, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Table 2. Within parks on 100 acres.' }),
+    I({ id: 'landWater', group: 'land', label: 'Water bodies and rain storage', unit: '% of site', pct: true, def: 9, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Table 2. On 100 acres tanks sit below the open space. Not counted for FSI.' }),
+    I({ id: 'landRoads', group: 'land', label: 'Roads, transport and utilities', unit: '% of site', pct: true, def: 12, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Table 2. 15% on 100 acres. Not counted for FSI.' }),
+
+    I({ id: 'resL', group: 'use', label: 'Water per resident', unit: 'litres a day', def: 150, min: 0, max: 1000, dp: 0, kind: 'Standard', basis: 'CPHEEO (1999), norm for metropolitan cities with sewerage.', lever: { min: 70, max: 250, step: 5 } }),
+    I({ id: 'resFlush', group: 'use', label: 'of which flushing', unit: 'litres a day', def: 45, min: 0, max: 1000, dp: 0, kind: 'Standard', basis: 'IS 1172 (1993).' }),
+    I({ id: 'resDrink', group: 'use', label: 'of which drinking and cooking', unit: 'litres a day', def: 10, min: 0, max: 1000, dp: 0, kind: 'Assumption', basis: 'Our judgement. Enough for drinking in a hot climate and for cooking for one person.' }),
+    I({ id: 'workL', group: 'use', label: 'Water per worker or public building user', unit: 'litres a day', def: 45, min: 0, max: 500, dp: 0, kind: 'Standard', basis: 'IS 1172 (1993) and National Building Code (2016).' }),
+    I({ id: 'workFlush', group: 'use', label: 'of which flushing', unit: 'litres a day', def: 20, min: 0, max: 500, dp: 0, kind: 'Standard', basis: 'IS 1172 (1993) and National Building Code (2016).' }),
+    I({ id: 'workDrink', group: 'use', label: 'of which drinking', unit: 'litres a day', def: 2, min: 0, max: 500, dp: 1, kind: 'Assumption', basis: 'Our judgement. Roughly what a person drinks during a working day of eight to ten hours in a hot climate.' }),
+    I({ id: 'visL', group: 'use', label: 'Water per visitor', unit: 'litres a day', def: 15, min: 0, max: 500, dp: 0, kind: 'Standard', basis: 'National Building Code (2016).' }),
+    I({ id: 'visFlush', group: 'use', label: 'of which flushing', unit: 'litres a day', def: 10, min: 0, max: 500, dp: 0, kind: 'Assumption', basis: 'Our judgement, since most visitor use is at toilets.' }),
+    I({ id: 'irrig', group: 'use', label: 'Irrigation of parks and sports grounds', unit: 'litres per m² a day', def: 3, min: 0, max: 50, dp: 2, kind: 'Assumption', basis: 'Our judgement. Equal to 3 mm of water a day, which assumes drought tolerant planting rather than lawns watered in full.' }),
+    I({ id: 'lossPct', group: 'use', label: 'Network losses', unit: '% of supply', pct: true, def: 15, min: 0, max: 90, dp: 1, kind: 'Standard', basis: 'CPHEEO (1999) limit on unaccounted for water.' }),
+    I({ id: 'fittingsCut', group: 'use', label: 'Saving from efficient fittings, best case', unit: '% of building water', pct: true, def: 20, min: 0, max: 100, dp: 1, kind: 'Published', basis: 'The minimum saving for EDGE certification (IFC, 2022).' }),
+
+    I({ id: 'returnPct', group: 'rain', label: 'Water that reaches the sewers', unit: '% of building water', pct: true, def: 80, min: 0, max: 100, dp: 1, kind: 'Standard', basis: 'CPHEEO (2013) planning range of 75 to 80%.' }),
+    I({ id: 'reusePct', group: 'rain', label: 'Wastewater treated for reuse', unit: '% of wastewater', pct: true, def: 70, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Our judgement. Allows for losses in treatment and sludge, and for flows that cannot be reused in wet weather. Recycled water counts only up to the non drinking demand.', lever: { min: 0, max: 100, step: 5 } }),
+    I({ id: 'capturePct', group: 'rain', label: 'Rain captured', unit: '% of rain on the site', pct: true, def: 50, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Our judgement. Roofs and paved areas yield most of their rain, while parks and open ground lose much of it to soil and evaporation.', lever: { min: 0, max: 100, step: 5 } }),
+    I({ id: 'depth', group: 'rain', label: 'Rain storage depth', unit: 'metres', def: 4, min: 0.5, max: 30, dp: 1, kind: 'Assumption', basis: 'Section 4 of the paper uses 4 m for tanks below the open space.' }),
+
+    I({ id: 'dcMW', group: 'dc', label: 'Data centre IT load', unit: 'MW', def: 150, min: 0, max: 5000, dp: 1, kind: 'Assumption', basis: 'Assumed for modelling. The size is for the Government to fix.', lever: { min: 0, max: 600, step: 10 } }),
+    I({ id: 'dcKwM2', group: 'dc', label: 'IT load per m² of data centre floor', unit: 'kW', def: 0.5, min: 0.05, max: 10, dp: 2, kind: 'Assumption', basis: 'Our judgement. Covers the whole building, including plant, power and support space, not only the data halls.' }),
+    I({ id: 'pue', group: 'dc', label: 'Power usage effectiveness (PUE), base', unit: 'ratio', def: 1.3, min: 1, max: 3, dp: 2, kind: 'Published', basis: 'Infocomm Media Development Authority (2024) target of 1.3 or better at full IT load.', lever: { min: 1, max: 2, step: 0.01 } }),
+    I({ id: 'pueBest', group: 'dc', label: 'PUE, best case', unit: 'ratio', def: 1.2, min: 1, max: 3, dp: 2, kind: 'Assumption', basis: 'The tender target in Section 4: 1.2 or better for liquid cooled halls.' }),
+    I({ id: 'wue', group: 'dc', label: 'Cooling water, dry or hybrid heat rejection', unit: 'litres per kWh of IT energy', def: 0.2, min: 0, max: 10, dp: 2, kind: 'Assumption', basis: 'Our design target, for hybrid coolers that spray water only in the hottest hours. Well below the 0.95 and 1.55 litres per kWh that Equinix reported (Higgins, 2026). Used in the water balance.', lever: { min: 0, max: 2, step: 0.05 } }),
+    I({ id: 'wueEvap', group: 'dc', label: 'Cooling water, evaporative', unit: 'litres per kWh of IT energy', def: 1.55, min: 0, max: 10, dp: 2, kind: 'Published', basis: 'Higgins (2026), Equinix figure for 2024. Shown for comparison only.' }),
+    I({ id: 'liquidShare', group: 'dc', label: 'IT heat removed by liquid cooling', unit: '%', pct: true, def: 80, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Our assumption, from supplier figures. Sets the waste heat available for sorption units.' }),
+
+    I({ id: 'homeEpi1', group: 'energy', label: 'Homes, one star', unit: 'kWh per m² a year', def: 64, min: 0, max: 1000, dp: 1, kind: 'Standard', basis: 'BEE residential label (2018), warm and humid climate, upper limit for one star.' }),
+    I({ id: 'homeEpi5', group: 'energy', label: 'Homes, five stars', unit: 'kWh per m² a year', def: 30, min: 0, max: 1000, dp: 1, kind: 'Standard', basis: 'BEE residential label (2018), warm and humid climate, five stars.' }),
+    I({ id: 'appliances', group: 'energy', label: 'Home appliances, added to both', unit: 'kWh per m² a year', def: 8, min: 0, max: 500, dp: 1, kind: 'Standard', basis: 'The label counts appliances separately at 7 to 9.' }),
+    I({ id: 'busAC', group: 'energy', label: 'Business floor that is air conditioned', unit: '%', pct: true, def: 100, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Our assumption. The BEE office label (2023) gives 0.9x + 65 at one star and 0.7x + 25 at five stars, x being this share.' }),
+    I({ id: 'pubAC', group: 'energy', label: 'Public floor that is air conditioned', unit: '%', pct: true, def: 50, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Our assumption, applied to the same BEE office label.' }),
+
+    I({ id: 'solarYield', group: 'power', label: 'Solar output', unit: 'kWh per kWp a day', def: 4, min: 0.5, max: 10, dp: 2, kind: 'Assumption', basis: 'Our assumption. Between 3.8 and 4.9, the data centre’s solar need would range from about 1,230 to 955 MWp.', lever: { min: 2, max: 6, step: 0.1 } }),
+    I({ id: 'solarLand', group: 'power', label: 'Land for ground mounted solar', unit: 'acres per MWp', def: 4.5, min: 0, max: 20, dp: 2, kind: 'Assumption', basis: 'Our assumption for ground mounted panels, including spacing between rows, access roads and inverter areas.' }),
+    I({ id: 'tariffGrid', group: 'power', label: 'Grid electricity price', unit: '₹ per kWh', def: 7.5, min: 0, max: 100, dp: 2, kind: 'Indicative', basis: 'To be checked with TNERC tariffs.' }),
+    I({ id: 'tariffRE', group: 'power', label: 'Renewable electricity price', unit: '₹ per kWh', def: 4.5, min: 0, max: 100, dp: 2, kind: 'Indicative', basis: 'To be checked with TNERC tariffs.' }),
+
+    I({ id: 'condL', group: 'awg', label: 'Condensate per worker or public building user', unit: 'litres a day', def: 2.5, min: 0, max: 50, dp: 2, kind: 'Assumption', basis: 'Our screening assumption from Chennai’s humidity (Section 8), to be checked with hourly data. Upper bound: assumes all is collected.' }),
+    I({ id: 'whPilot', group: 'awg', label: 'Waste heat pilot', unit: 'kL a day', def: 50, min: 0, max: 100000, dp: 0, kind: 'Assumption', basis: 'The single citywide pilot at the anchor data centre (Phase 1).' }),
+    I({ id: 'whHeatPct', group: 'awg', label: 'Liquid cooled heat used for sorption, Phase 2', unit: '%', pct: true, def: 5, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Our assumption, from supplier figures. The Phase 2 obligation on data centre operators (Table 7).' }),
+    I({ id: 'whHeatPerL', group: 'awg', label: 'Heat used by sorption units', unit: 'kWh of heat per litre', def: 0.9, min: 0.01, max: 20, dp: 2, kind: 'Assumption', basis: 'Our assumption, from supplier figures.' }),
+    I({ id: 'whElec', group: 'awg', label: 'Electricity used by sorption units', unit: 'kWh per litre', def: 0.11, min: 0, max: 20, dp: 3, kind: 'Unverified', basis: 'Supplier figure, not verified.' }),
+    I({ id: 'condElec', group: 'awg', label: 'Electricity for condensate pumping', unit: 'kWh per litre', def: 0.001, min: 0, max: 1, dp: 3, kind: 'Assumption', basis: 'Our assumption.' }),
+    I({ id: 'awgLow', group: 'awg', label: 'Electric machines, energy, low', unit: 'kWh per litre', def: 0.3, min: 0.01, max: 20, dp: 3, kind: 'Unverified', basis: 'Illustrative supplier figure. Not independently verified.' }),
+    I({ id: 'awg', group: 'awg', label: 'Electric machines, energy, central', unit: 'kWh per litre', def: 0.42, min: 0.01, max: 20, dp: 3, kind: 'Published', basis: 'Potyka, Dalibard and Tovar (2024), modelled average. The Gate 1 limit.', lever: { min: 0.1, max: 3, step: 0.01 } }),
+    I({ id: 'awgHigh', group: 'awg', label: 'Electric machines, energy, high', unit: 'kWh per litre', def: 2.25, min: 0.01, max: 20, dp: 3, kind: 'Published', basis: 'Year long outdoor test in Sharjah (Ahmad and others, 2022).' }),
+    I({ id: 'resAwgPct', group: 'awg', label: 'Household drinking and cooking water from air, Phase 3', unit: '%', pct: true, def: 25, min: 0, max: 100, dp: 1, kind: 'Assumption', basis: 'Our assumption, an upper scenario with every household taking part (2.5 litres per resident a day).' }),
+    I({ id: 'desal', group: 'awg', label: 'Seawater desalination energy', unit: 'kWh per kL', def: 4, min: 0.1, max: 50, dp: 2, kind: 'Published', basis: 'Seawater reverse osmosis, typically 3 to 5 kWh per kL.' }),
+
+    I({ id: 'rate', group: 'cost', label: 'Real discount rate', unit: '%', pct: true, def: 10, min: 0, max: 50, dp: 1, kind: 'Assumption', basis: 'Our judgement for a real rate. The Finance Department should set the rate for the feasibility study.' }),
+    I({ id: 'capCond', group: 'cost', label: 'Capital cost, condensate recovery', unit: '₹ per litre a day', def: 150, min: 0, max: 100000, dp: 0, kind: 'Unverified', basis: 'Supplier benchmark, not verified. 15 year life (our judgement), 70% use (our assumption), 3% O&M and ₹15 per kL treatment (our judgement).' }),
+    I({ id: 'capVC', group: 'cost', label: 'Capital cost, electric machines', unit: '₹ per litre a day', def: 1150, min: 0, max: 100000, dp: 0, kind: 'Unverified', basis: 'Supplier benchmark, not verified. 10 year life, 5% O&M and ₹80 per kL treatment (our judgement).' }),
+    I({ id: 'capWH', group: 'cost', label: 'Capital cost, sorption units', unit: '₹ per litre a day', def: 1750, min: 0, max: 100000, dp: 0, kind: 'Unverified', basis: 'Supplier benchmark, not verified. 12 year life, 5% O&M and ₹80 per kL treatment (our judgement).' }),
+    I({ id: 'usePct', group: 'cost', label: 'Use of electric machines and sorption units', unit: '% of rated output', pct: true, def: 80, min: 1, max: 100, dp: 1, kind: 'Assumption', basis: 'Our assumption. Machines run only in daylight may reach 40 to 50%.' }),
+    I({ id: 'bulkPrice', group: 'cost', label: 'Bulk water price for comparison', unit: '₹ per kL', def: 100, min: 0, max: 100000, dp: 0, kind: 'Assumption', basis: 'Assumed, pending a quote from Chennai Metrowater.' }),
+    I({ id: 'guideValue', group: 'cost', label: 'Land guideline value, for the premium FSI charge', unit: '₹ per sq ft', def: 2500, min: 0, max: 1000000, dp: 0, kind: 'Indicative', basis: 'To be replaced by the survey number values. The charge is 40% of guideline value on floor space above FSI 3.25 (TNCDBR 2019, Rule 49).' })
+  ];
+
+  var RAIN = { min: 0, max: 5000, dp: 1, kind: 'Data',
+    basis: 'IMD climatological normals for Chennai (Nungambakkam), 1991 to 2020.' };
+
+  function byId(id) {
+    for (var i = 0; i < INPUTS.length; i++) if (INPUTS[i].id === id) return INPUTS[i];
+    return null;
+  }
+
+  // The paper's assumptions for one of the four designs
+  function defaults(design) {
+    var d = DESIGNS[design == null ? 2 : design];
+    var v = {};
+    INPUTS.forEach(function (x) { v[x.id] = x.def; });
+    var plan = PLANS[d.acres];
+    for (var k in plan) v[k] = plan[k];
+    v.siteAcres = d.acres; v.fsi = d.fsi;
+    v.rain = CHENNAI_RAIN.slice();
+    return v;
+  }
+
+  function isNum(x) { return typeof x === 'number' && isFinite(x); }
+  function sum(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; }
+
+  function validate(v) {
+    var errors = {}, warnings = {};
+    INPUTS.forEach(function (d) {
+      var x = v[d.id];
+      if (!isNum(x)) { errors[d.id] = 'Enter a number.'; return; }
+      if (x < d.min) { errors[d.id] = 'Must be at least ' + d.min + '.'; return; }
+      if (x > d.max) { errors[d.id] = 'Must be no more than ' + d.max + '.'; }
+    });
+    for (var i = 0; i < 12; i++) {
+      var r = v.rain && v.rain[i];
+      if (!isNum(r)) errors['rain' + i] = 'Enter a number.';
+      else if (r < RAIN.min || r > RAIN.max) errors['rain' + i] = 'Must be between 0 and 5000.';
+    }
+    function part(a, b, msg) { if (!errors[a] && !errors[b] && v[a] > v[b]) errors[a] = msg; }
+    part('resFlush', 'resL', 'Cannot be more than water per resident.');
+    part('workFlush', 'workL', 'Cannot be more than water per worker.');
+    part('visFlush', 'visL', 'Cannot be more than water per visitor.');
+    if (!errors.resDrink && !errors.resL && !errors.resFlush && v.resDrink > v.resL - v.resFlush)
+      errors.resDrink = 'Cannot be more than water per resident less flushing.';
+    if (!errors.workDrink && !errors.workL && !errors.workFlush && v.workDrink > v.workL - v.workFlush)
+      errors.workDrink = 'Cannot be more than water per worker less flushing.';
+    var landOk = LAND_IDS.every(function (id) { return !errors[id]; });
+    if (landOk) {
+      var t = sum(LAND_IDS.map(function (id) { return v[id]; }));
+      if (Math.abs(t - 100) > 0.05) errors.landRoads = 'Land shares add up to ' + (Math.round(t * 10) / 10) + '%. They must add up to 100%.';
+      else if (v.landRes + v.landOffice + v.landRetail <= 0) errors.landRes = 'Homes, offices and retail cannot all be zero.';
+    }
+    if (landOk && !errors.landRes && !errors.landRoads) {
+      var o = floorSpace(v);
+      if (o.rest < 0) errors.fsi = 'Too little floor space: the data centre and public buildings alone need more.';
+    }
+    if (!errors.awgLow && !errors.awg && v.awgLow > v.awg) warnings.awgLow = 'This is above the central figure.';
+    if (!errors.awgHigh && !errors.awg && v.awgHigh < v.awg) warnings.awgHigh = 'This is below the central figure.';
+    if (!errors.pueBest && !errors.pue && v.pueBest > v.pue) warnings.pueBest = 'The best case is above the base case.';
+    if (!errors.fsi && v.fsi > 4.875) warnings.fsi = 'Above the 4.875 ceiling for an 18 m road under the TNCDBR 2019.';
+    if (!errors.pue && v.pue > 2) warnings.pue = 'Well above current practice.';
+    return { errors: errors, warnings: warnings, ok: Object.keys(errors).length === 0 };
+  }
+
+  function floorSpace(v) {
+    var A = v.siteAcres, sh = function (id) { return v[id] / 100 * A; };
+    var plotAcres = A - sh('landRoads') - sh('landWater');
+    var bua = plotAcres * M2_PER_ACRE * v.fsi;
+    var dcM2 = v.dcMW * 1000 / v.dcKwM2;
+    var pubM2 = Math.min(sh('landPublic') * M2_PER_ACRE * v.publicFsi, bua);
+    var rest = bua - dcM2 - pubM2;
+    var tw = v.landOffice + v.landRes + v.landRetail;
+    return {
+      plotAcres: plotAcres, bua: bua, dcM2: dcM2, pubM2: pubM2, rest: rest,
+      officeM2: rest * v.landOffice / tw, resM2: rest * v.landRes / tw, retailM2: rest * v.landRetail / tw
+    };
+  }
+
+  // Annuity factor: spreads capital over the life of the equipment
+  function crf(r, n) { return r === 0 ? 1 / n : r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1); }
+  // Cost of water, ₹ per litre, over the life of the equipment
+  function lcow(capex, life, use, om, kwh, tariff, treat, r) {
+    return capex * crf(r, life) / (365 * use) + capex * om / (365 * use) + kwh * tariff + treat;
+  }
+
+  function compute(v) {
+    var A = v.siteAcres;
+    var fs = floorSpace(v);
+    var L = 1 - v.lossPct / 100;
+    // People
+    var residents = fs.resM2 / v.m2Res;
+    var workers = fs.officeM2 / v.m2Office + fs.retailM2 / v.m2RetailW;
+    var visitors = fs.retailM2 / v.m2RetailV;
+    var publicUsers = fs.pubM2 / v.m2Public;
+    var greenM2 = (v.landParks + v.landSports) / 100 * A * M2_PER_ACRE;
+
+    // Water at the tap, litres a day
+    var resTap = residents * v.resL, busTap = workers * v.workL + visitors * v.visL, pubBld = publicUsers * v.workL;
+    var irr = greenM2 * v.irrig;
+    var dcTap = v.dcMW * 1000 * 24 * v.wue;
+    var dom = resTap + busTap + pubBld;
+    var flush = residents * v.resFlush + (workers + publicUsers) * v.workFlush + visitors * v.visFlush;
+    var potable = (dom - flush) / L / 1e6;
+    var nonpot = (flush + irr + dcTap) / L / 1e6;
+    var total = potable + nonpot;
+    var recycledMade = dom * (v.returnPct / 100) * (v.reusePct / 100) / 1e6;
+    var recycled = Math.min(recycledMade, nonpot);
+
+    // Rain, m³ a month; storage by sequent peak over two years, drawn evenly through the year
+    var cap = v.rain.map(function (mm) { return A * M2_PER_ACRE * mm / 1000 * v.capturePct / 100; });
+    var capYear = sum(cap);
+    var draw = DAYS.map(function (d) { return capYear / 365 * d; });
+    var s = 0, K = 0, run = [];
+    for (var c = 0; c < 2; c++) for (var m = 0; m < 12; m++) { s = Math.max(0, s + draw[m] - cap[m]); K = Math.max(K, s); run.push(s); }
+    var level = [];
+    for (var j = 0; j < 12; j++) level.push((K - run[12 + j]) / 1000);
+    var rainYield = capYear / 365 / 1000;                   // MLD
+    var storageML = K / 1000;
+    var outsideRaw = total - recycled - rainYield;
+    var outside = Math.max(0, outsideRaw);
+
+    // By user, MLD with losses
+    var W = { res: resTap / L / 1e6, bus: busTap / L / 1e6, pub: (pubBld + irr) / L / 1e6, dc: dcTap / L / 1e6, irr: irr / L / 1e6 };
+    W.total = W.res + W.bus + W.pub + W.dc;
+    var Wp = {
+      res: residents * (v.resL - v.resFlush) / L / 1e6,
+      bus: (workers * (v.workL - v.workFlush) + visitors * (v.visL - v.visFlush)) / L / 1e6,
+      pub: publicUsers * (v.workL - v.workFlush) / L / 1e6, dc: 0
+    };
+    var k = 1 - v.fittingsCut / 100;
+    var Wb = { res: k * W.res, bus: k * W.bus, pub: (k * pubBld + irr) / L / 1e6, dc: 0 };
+    Wb.total = Wb.res + Wb.bus + Wb.pub;
+
+    // Energy, MWh a day
+    var epi = {
+      res: [v.homeEpi1 + v.appliances, v.homeEpi5 + v.appliances],
+      bus: [0.9 * v.busAC + 65, 0.7 * v.busAC + 25],
+      pub: [0.9 * v.pubAC + 65, 0.7 * v.pubAC + 25]
+    };
+    var area = { res: fs.resM2, bus: fs.officeM2 + fs.retailM2, pub: fs.pubM2 };
+    var E = {}, Eb = {};
+    ['res', 'bus', 'pub'].forEach(function (u) { E[u] = area[u] * epi[u][0] / 365 / 1000; Eb[u] = area[u] * epi[u][1] / 365 / 1000; });
+    E.dc = v.dcMW * v.pue * 24; Eb.dc = v.dcMW * v.pueBest * 24;
+    E.total = E.res + E.bus + E.pub + E.dc; Eb.total = Eb.res + Eb.bus + Eb.pub + Eb.dc;
+    function solar(mwh) { var mwp = mwh / v.solarYield; return { mwp: mwp, acres: mwp * v.solarLand }; }
+
+    // Data centre
+    var dcEvap = v.dcMW * 1000 * 24 * v.wueEvap / 1e6;   // MLD, no losses (as in the paper)
+
+    // Water from air (kL a day)
+    var r = v.rate / 100, use = v.usePct / 100;
+    var C = {
+      cond: lcow(v.capCond, 15, 0.7, 0.03, v.condElec, v.tariffGrid, 0.015, r),
+      vcRE: lcow(v.capVC, 10, use, 0.05, v.awg, v.tariffRE, 0.08, r),
+      vcRELow: lcow(v.capVC, 10, use, 0.05, v.awgLow, v.tariffRE, 0.08, r),
+      vcGrid: lcow(v.capVC, 10, use, 0.05, v.awg, v.tariffGrid, 0.08, r),
+      vcGridHigh: lcow(v.capVC, 10, use, 0.05, v.awgHigh, v.tariffGrid, 0.08, r),
+      wh: lcow(v.capWH, 12, use, 0.05, v.whElec, v.tariffGrid, 0.08, r),
+      desalElec: v.desal * v.tariffGrid / 1000
+    };
+    var condKL = (workers + publicUsers) * v.condL / 1000;
+    var drinkWorkKL = (workers + publicUsers) * v.workDrink / 1000;
+    var drinkResKL = residents * v.resDrink / 1000;
+    var whKL = v.dcMW * (v.liquidShare / 100) * (v.whHeatPct / 100) * 1000 * 24 / v.whHeatPerL / 1000;
+    var npGapKL = Math.max(0, (nonpot - recycled) * 1000);
+    var phases = [
+      { p: 1, cond: condKL, wh: v.whPilot, vc: 0 },
+      { p: 2, cond: condKL, wh: whKL, vc: drinkWorkKL },
+      { p: 3, cond: condKL, wh: whKL, vc: drinkWorkKL + v.resAwgPct / 100 * drinkResKL }
+    ].map(function (x) {
+      x.kl = x.cond + x.wh + x.vc;
+      x.share = total > 0 ? x.kl / 1000 / total : 0;
+      x.mwh = x.vc * v.awg + x.wh * v.whElec + x.cond * v.condElec;
+      x.vcElecShare = x.mwh > 0 ? x.vc * v.awg / x.mwh : 0;
+      x.mwp = x.mwh / v.solarYield;
+      x.costCr = (x.cond * C.cond + x.vc * C.vcRE + x.wh * C.wh) * 1000 * 365 / 1e7;
+      x.bulkCr = x.kl * v.bulkPrice * 365 / 1e7;
+      x.netKL = Math.min(x.cond, npGapKL) + x.wh + x.vc;
+      x.netShare = total > 0 ? x.netKL / 1000 / total : 0;
+      x.netOfOutside = outside > 0 ? x.netKL / 1000 / outside : null;
+      return x;
+    });
+
+    // Premium FSI charge, ₹ crore, on floor above 3.25
+    var premiumCr = Math.max(0, v.fsi - 3.25) * fs.plotAcres * M2_PER_ACRE * SQFT_PER_M2 * v.guideValue * 0.4 / 1e7;
+
+    return {
+      A: A, fs: fs, buaMsqft: fs.bua * SQFT_PER_M2 / 1e6,
+      residents: residents, workers: workers, visitors: visitors, publicUsers: publicUsers,
+      resPerHa: residents / (A * HA_PER_ACRE), greenAcres: greenM2 / M2_PER_ACRE,
+      potable: potable, nonpot: nonpot, total: total, losses: total * (1 - L),
+      recycledMade: recycledMade, recycled: recycled, recycledSpare: Math.max(0, recycledMade - nonpot),
+      rainMonthML: cap.map(function (x) { return x / 1000; }), drawMonthML: draw.map(function (x) { return x / 1000; }),
+      rainYearML: capYear / 1000, rainYield: rainYield,
+      storageML: storageML, storageAcres: K / v.depth / M2_PER_ACRE, storageAcres4m: K / 4 / M2_PER_ACRE, level: level,
+      outside: outside, outsideRaw: outsideRaw, surplus: Math.max(0, -outsideRaw),
+      W: W, Wp: Wp, Wb: Wb, E: E, Eb: Eb, epi: epi, area: area,
+      solar: solar(E.total), solarBest: solar(Eb.total),
+      dc: {
+        m2: fs.dcM2, floorFsi: v.landDC > 0 ? fs.dcM2 / (v.landDC / 100 * A * M2_PER_ACRE) : null,
+        mwh: E.dc, mwhBest: Eb.dc, solar: solar(E.dc), solarBest: solar(Eb.dc),
+        waterTap: dcTap / 1e6, waterEvap: dcEvap,
+        evapOfTotal: total > 0 ? dcEvap / total : null
+      },
+      awg: { phases: phases, condKL: condKL, drinkWorkKL: drinkWorkKL, drinkResKL: drinkResKL, whKL: whKL, npGapKL: npGapKL,
+        ratio: { low: v.awgLow / (v.desal / 1000), central: v.awg / (v.desal / 1000), high: v.awgHigh / (v.desal / 1000) } },
+      cost: C, premiumCr: premiumCr
+    };
+  }
+
+  function clone(v) {
+    var w = {};
+    for (var key in v) if (Object.prototype.hasOwnProperty.call(v, key)) w[key] = v[key];
+    w.rain = v.rain.slice();
+    return w;
+  }
+
+  /* ---------- What the paper prints, for the check against the paper ----------
+     Each row: label, where it is in the paper, how to get it from the model, how the paper
+     rounds it, and the paper's four values (one per design; null where not given). */
+  function rnd(x, step) { return Math.round(x / step) * step; }
+  var PAPER = [
+    ['Floor space (million sq ft)', 'Table 3', function (o) { return o.buaMsqft; }, 0.1, [13.0, 18.1, 120.4, 167.8]],
+    ['Residents', 'Table 3', function (o) { return o.residents; }, 100, [11400, 17300, 201800, 287000]],
+    ['Workers', 'Table 3', function (o) { return o.workers; }, 100, [39500, 60200, 324700, 461900]],
+    ['Students and users of public buildings', 'Table 3', function (o) { return o.publicUsers; }, 100, [0, 0, 32400, 32400]],
+    ['Visitors a day', 'Table 3', function (o) { return o.visitors; }, 100, [14800, 22600, 75700, 107600]],
+    ['Total water demand (MLD)', 'Table 3', function (o) { return o.total; }, 0.1, [5.3, 7.6, 58.6, 81.4]],
+    ['Drinking quality water (MLD)', 'Table 3', function (o) { return o.potable; }, 0.1, [2.7, 4.0, 35.9, 50.6]],
+    ['Recycled wastewater used (MLD)', 'Table 3', function (o) { return o.recycled; }, 0.1, [2.1, 3.2, 22.7, 30.8]],
+    ['Stored rain, average yield (MLD)', 'Table 3', function (o) { return o.rainYield; }, 0.1, [0.8, 0.8, 7.6, 7.6]],
+    ['Water from outside the site (MLD)', 'Table 3', function (o) { return o.outside; }, 0.1, [2.5, 3.7, 28.2, 43.0]],
+    ['Rain storage needed (ML)', 'Table 3', function (o) { return o.storageML; }, 1, [113, 113, 1129, 1129]],
+    ['Data centre electricity, PUE 1.3 (MWh a day)', 'Table 3', function (o) { return o.dc.mwh; }, 1, [4680, 4680, 4680, 4680]],
+    ['Solar for the data centre (MWp)', 'Table 3', function (o) { return o.dc.solar.mwp; }, 1, [1170, 1170, 1170, 1170]],
+    ['Land for that solar (acres)', 'Table 3', function (o) { return o.dc.solar.acres; }, 1, [5265, 5265, 5265, 5265]],
+    ['Data centre electricity, PUE 1.2 (MWh a day)', 'Table 3', function (o) { return o.dc.mwhBest; }, 1, [4320, 4320, 4320, 4320]],
+    ['Solar for the data centre, PUE 1.2 (MWp)', 'Table 3', function (o) { return o.dc.solarBest.mwp; }, 1, [1080, 1080, 1080, 1080]],
+    ['Land for that solar, PUE 1.2 (acres)', 'Table 3', function (o) { return o.dc.solarBest.acres; }, 1, [4860, 4860, 4860, 4860]],
+    ['Premium FSI charge (₹ crore)', 'Section 3', function (o) { return o.premiumCr; }, 1, [93, 602, 860, 5592]],
+    ['Rain tank 4 m deep (acres)', 'Section 4', function (o) { return o.storageAcres4m; }, 1, [7, 7, null, null]],
+    ['Evaporative cooling water (MLD)', 'Section 4', function (o) { return o.dc.waterEvap; }, 0.1, [5.6, 5.6, 5.6, 5.6]],
+    ['Evaporative cooling as % of city demand', 'Section 4', function (o) { return 100 * o.dc.evapOfTotal; }, 1, [104, 73, null, null]]
+  ];
+  [1, 2, 3].forEach(function (p) {
+    var T8 = {
+      kl: [[149, 338, 366], [200, 431, 474], [943, 1767, 2271], [1286, 2384, 3102]],
+      share: [[2.8, 6.3, 6.8], [2.6, 5.6, 6.2], [1.6, 3.0, 3.9], [1.6, 2.9, 3.8]],
+      mwh: [[6, 51, 63], [6, 68, 86], [6, 318, 530], [7, 434, 735]],
+      cost: [[4, 21, 24], [4, 25, 30], [8, 89, 141], [9, 119, 192]]
+    };
+    function col(key) { return [0, 1, 2, 3].map(function (d) { return T8[key][d][p - 1]; }); }
+    var g = function (f) { return function (o) { return f(o.awg.phases[p - 1]); }; };
+    PAPER.push(['Phase ' + p + ': water from air (kL a day)', 'Table 8', g(function (x) { return x.kl; }), 1, col('kl')]);
+    PAPER.push(['Phase ' + p + ': share of total demand (%)', 'Table 8', g(function (x) { return 100 * x.share; }), 0.1, col('share')]);
+    PAPER.push(['Phase ' + p + ': electricity (MWh a day)', 'Table 8', g(function (x) { return x.mwh; }), 1, col('mwh')]);
+    PAPER.push(['Phase ' + p + ': annual cost (₹ crore)', 'Table 8', g(function (x) { return x.costCr; }), 1, col('cost')]);
+  });
+  PAPER = PAPER.concat([
+    ['Phase 3 at ₹100 per kL bulk price (₹ crore)', 'Section 7', function (o) { return o.awg.phases[2].bulkCr; }, 0.1, [1.3, 1.7, null, null]],
+    ['Phase 3 at ₹100 per kL bulk price (₹ crore)', 'Section 7', function (o) { return o.awg.phases[2].bulkCr; }, 1, [null, null, 8, 11]],
+    ['Net cut in bought water, Phase 1 (% of water from outside)', 'Section 8', function (o) { return 100 * o.awg.phases[0].netOfOutside; }, 0.1, [null, null, 0.2, 0.1]],
+    ['Net cut in bought water, Phase 3 (% of water from outside)', 'Section 8', function (o) { return 100 * o.awg.phases[2].netOfOutside; }, 0.1, [null, null, 4.9, 4.3]],
+    ['Homes: water (MLD)', 'Tables 12, 13', function (o) { return o.W.res; }, 0.1, [2.0, 3.1, 35.6, 50.7]],
+    ['Homes: drinking quality (MLD)', 'Table 13', function (o) { return o.Wp.res; }, 0.1, [1.4, 2.1, 24.9, 35.5]],
+    ['Homes: with efficient fittings (MLD)', 'Table 13', function (o) { return o.Wb.res; }, 0.1, [1.6, 2.4, 28.5, 40.5]],
+    ['Homes: energy, one star (MWh a day)', 'Tables 12, 13', function (o) { return o.E.res; }, 1, [67, 102, 1194, 1699]],
+    ['Homes: energy, five stars (MWh a day)', 'Table 13', function (o) { return o.Eb.res; }, 1, [35, 54, 630, 896]],
+    ['Homes: energy per resident, one star (kWh a day)', 'Table 13', function (o) { return o.E.res * 1000 / o.residents; }, 0.1, [5.9, 5.9, 5.9, 5.9]],
+    ['Homes: energy per resident, five stars (kWh a day)', 'Table 13', function (o) { return o.Eb.res * 1000 / o.residents; }, 0.1, [3.1, 3.1, 3.1, 3.1]],
+    ['Businesses: water (MLD)', 'Tables 12, 14', function (o) { return o.W.bus; }, 0.1, [2.4, 3.6, 18.5, 26.4]],
+    ['Businesses: drinking quality (MLD)', 'Table 14', function (o) { return o.Wp.bus; }, 0.1, [1.2, 1.9, 10.0, 14.2]],
+    ['Businesses: with efficient fittings (MLD)', 'Table 14', function (o) { return o.Wb.bus; }, 0.1, [1.9, 2.9, 14.8, 21.1]],
+    ['Businesses: energy, one star (MWh a day)', 'Tables 12, 14', function (o) { return o.E.bus; }, 1, [239, 364, 1848, 2628]],
+    ['Businesses: energy, five stars (MWh a day)', 'Table 14', function (o) { return o.Eb.bus; }, 1, [147, 223, 1132, 1611]],
+    ['Public buildings and parks: water (MLD)', 'Tables 12, 15', function (o) { return o.W.pub; }, 0.1, [0.1, 0.1, 3.6, 3.6]],
+    ['Public: park irrigation (MLD)', 'Table 15', function (o) { return o.W.irr; }, 0.1, [0.1, 0.1, 1.9, 1.9]],
+    ['Public: drinking quality (MLD)', 'Table 15', function (o) { return o.Wp.pub; }, 0.1, [null, null, 1.0, 1.0]],
+    ['Public: with efficient fittings (MLD)', 'Table 15', function (o) { return o.Wb.pub; }, 0.1, [0.1, 0.1, 3.2, 3.2]],
+    ['Public: energy, one star (MWh a day)', 'Tables 12, 15', function (o) { return o.E.pub; }, 1, [0, 0, 146, 146]],
+    ['Public: energy, five stars (MWh a day)', 'Table 15', function (o) { return o.Eb.pub; }, 1, [0, 0, 80, 80]],
+    ['Data centre: water (MLD)', 'Table 12', function (o) { return o.W.dc; }, 0.1, [0.8, 0.8, 0.8, 0.8]],
+    ['Data centre: share of city energy (%)', 'Table 16', function (o) { return 100 * o.E.dc / o.E.total; }, 1, [94, 91, 59, 51]],
+    ['Data centre: share of city energy, best (%)', 'Table 16', function (o) { return 100 * o.Eb.dc / o.Eb.total; }, 1, [96, 94, 70, 63]],
+    ['Whole city: energy (MWh a day)', 'Tables 12, 17', function (o) { return o.E.total; }, 1, [4986, 5147, 7868, 9153]],
+    ['Whole city: water, best (MLD)', 'Table 17', function (o) { return o.Wb.total; }, 0.1, [3.6, 5.5, 46.5, 64.8]],
+    ['Whole city: energy, best (MWh a day)', 'Table 17', function (o) { return o.Eb.total; }, 1, [4502, 4597, 6162, 6907]],
+    ['Whole city: solar (MWp)', 'Table 17', function (o) { return o.solar.mwp; }, 1, [1247, 1287, 1967, 2288]],
+    ['Whole city: solar, best (MWp)', 'Table 17', function (o) { return o.solarBest.mwp; }, 1, [1126, 1149, 1541, 1727]],
+    ['Whole city: solar land (acres)', 'Table 17', function (o) { return o.solar.acres; }, 10, [5610, 5790, 8850, 10300]],
+    ['Whole city: solar land, best (acres)', 'Table 17', function (o) { return o.solarBest.acres; }, 10, [5060, 5170, 6930, 7770]]
+  ]);
+  var PAPER_COSTS = [
+    ['Condensate recovery', function (c) { return c.cond; }, 10, 120],
+    ['Sorption units with data centre waste heat', function (c) { return c.wh; }, 100, 2100],
+    ['Electric machines, renewable power, 0.42 kWh per litre', function (c) { return c.vcRE; }, 100, 2800],
+    ['Electric machines, renewable power, 0.30 kWh per litre', function (c) { return c.vcRELow; }, 100, 2300],
+    ['Electric machines, grid power, 0.42 kWh per litre', function (c) { return c.vcGrid; }, 100, 4100],
+    ['Electric machines, grid power, 2.25 kWh per litre', function (c) { return c.vcGridHigh; }, 100, 17800],
+    ['Electricity alone for desalination', function (c) { return c.desalElec; }, 10, 30]
+  ];
+
+  function paperCheck() {
+    var rows = [];
+    DESIGNS.forEach(function (d) {
+      var o = compute(defaults(d.id));
+      PAPER.forEach(function (p) {
+        var pv = p[4][d.id];
+        if (pv == null) return;
+        var mv = p[2](o), step = p[3];
+        rows.push({ design: d.id, label: p[0], where: p[1], paper: pv, model: mv, step: step,
+          ok: Math.abs(rnd(mv, step) - pv) < step / 2 + 1e-9 });
+      });
+    });
+    var c = compute(defaults(2)).cost;
+    PAPER_COSTS.forEach(function (p) {
+      var mv = p[1](c) * 1000;
+      rows.push({ design: null, label: p[0] + ' (₹ per kL)', where: 'Table 6', paper: p[3], model: mv, step: p[2],
+        ok: Math.abs(rnd(mv, p[2]) - p[3]) < p[2] / 2 + 1e-9 });
+    });
+    [[50, 3300], [40, 3600]].forEach(function (u) {
+      var w = defaults(2); w.usePct = u[0];
+      var mv = compute(w).cost.vcRE * 1000;
+      rows.push({ design: null, label: 'Electric machines, renewable power, run at ' + u[0] + '% in daylight (₹ per kL)', where: 'Section 7', paper: u[1], model: mv, step: 100,
+        ok: Math.abs(rnd(mv, 100) - u[1]) < 50 + 1e-9 });
+    });
+    return rows;
+  }
+
+  /* ---------- How the results should respond when an assumption changes ----------
+     Each test changes the current scenario in one way and compares what the model gives
+     with what arithmetic says it must give. They run on whatever scenario is on screen. */
+  function near(a, b, tol) { tol = tol == null ? 1e-6 : tol; return Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)); }
+  function responseTests(v) {
+    var o = compute(v), T = [];
+    var L = 1 - v.lossPct / 100;
+    // fmt: how to show got and want. 'pct' shows a fraction as a percentage change; otherwise a number with unit.
+    function add(group, title, expect, got, want, ok, unit, rel) { T.push({ group: group, title: title, expect: expect, got: got, want: want, ok: !!ok, unit: unit || '', rel: rel || '=' }); }
+    function tryIt(fn) { var w = clone(v); fn(w); return validate(w).ok ? compute(w) : null; }
+    function ch(a, b) { return b ? a / b - 1 : 0; }
+
+    // Parts that must add up, whatever the inputs
+    var G = 'Always adds up';
+    add(G, 'Water by user adds up to the total', 'Homes, businesses, public use and the data centre together equal total water demand.', o.W.total, o.total, near(o.W.total, o.total), 'MLD');
+    add(G, 'Drinking and non drinking water add up to the total', 'Every litre is either drinking quality or non drinking.', o.potable + o.nonpot, o.total, near(o.potable + o.nonpot, o.total), 'MLD');
+    add(G, 'The water balance closes', 'Recycled water, stored rain and water from outside together meet the whole demand.', o.recycled + o.rainYield + o.outside - o.surplus, o.total, near(o.recycled + o.rainYield + o.outside - o.surplus, o.total), 'MLD');
+    add(G, 'Recycled water is used only where it is allowed', 'Recycled water used is never more than the non drinking demand.', o.recycled, o.nonpot, o.recycled <= o.nonpot + 1e-12, 'MLD', '≤');
+    add(G, 'Floor space is fully used and not exceeded', 'Homes, offices, retail, public buildings and the data centre fill exactly the floor space the FSI allows.', o.fs.resM2 + o.fs.officeM2 + o.fs.retailM2 + o.fs.pubM2 + o.fs.dcM2, o.fs.bua, near(o.fs.resM2 + o.fs.officeM2 + o.fs.retailM2 + o.fs.pubM2 + o.fs.dcM2, o.fs.bua), 'm²');
+    add(G, 'Energy by user adds up to the total', 'Homes, businesses, public buildings and the data centre together equal the city’s energy.', o.E.res + o.E.bus + o.E.pub + o.E.dc, o.E.total, near(o.E.res + o.E.bus + o.E.pub + o.E.dc, o.E.total), 'MWh a day');
+    add(G, 'Stored rain is not counted twice', 'Rain drawn from storage over the year equals rain captured.', sum(o.drawMonthML), o.rainYearML, near(sum(o.drawMonthML), o.rainYearML), 'ML a year');
+
+    // One change at a time, from the scenario on screen
+    var C = 'One change', w;
+    if ((w = tryIt(function (x) { x.resL += 10; }))) {
+      var want = o.residents * 10 / L / 1e6;
+      add(C, 'Water per resident up by 10 litres', 'Homes water rises by residents × 10 litres, plus losses. Businesses, public use and the data centre do not change.', w.W.res - o.W.res, want,
+        near(w.W.res - o.W.res, want) && near(w.W.bus, o.W.bus) && near(w.W.pub, o.W.pub) && near(w.W.dc, o.W.dc), 'MLD more');
+    }
+    if ((w = tryIt(function (x) { x.fsi *= 1.1; }))) {
+      add(C, 'FSI up by 10%', 'Total floor space rises by exactly 10%.', ch(w.fs.bua, o.fs.bua), 0.1, near(w.fs.bua / o.fs.bua, 1.1), 'pct');
+      var fixed = o.fs.dcM2 + o.fs.pubM2 > 0;
+      add(C, 'FSI up by 10%', fixed ? 'Residents rise by more than 10%, because the data centre and public floor stay fixed and homes, offices and retail take all the extra floor.' : 'Residents rise by exactly 10%.',
+        ch(w.residents, o.residents), 0.1, o.residents > 0 ? (fixed ? w.residents / o.residents > 1.1 : near(w.residents / o.residents, 1.1)) : true, 'pct', fixed ? '>' : '=');
+    }
+    if ((w = tryIt(function (x) { x.capturePct = x.capturePct / 2; })) && o.rainYield > 0) {
+      add(C, 'Rain captured halved', 'Rain yield and the storage needed both halve.', ch(w.storageML, o.storageML), -0.5, near(w.rainYield, o.rainYield / 2) && near(w.storageML, o.storageML / 2), 'pct');
+    }
+    if ((w = tryIt(function (x) { x.rain = x.rain.map(function (r) { return r * 1.2; }); })) && o.rainYield > 0) {
+      add(C, 'Rain 20% higher every month', 'Rain yield and the storage needed both rise by exactly 20%.', ch(w.rainYield, o.rainYield), 0.2, near(w.rainYield, o.rainYield * 1.2) && near(w.storageML, o.storageML * 1.2), 'pct');
+    }
+    if ((w = tryIt(function (x) { x.rain = x.rain.map(function () { return 0; }); }))) {
+      add(C, 'No rain at all', 'Rain yield and storage fall to zero, and water needed from outside rises by the lost rain yield.', w.outsideRaw - o.outsideRaw, o.rainYield,
+        w.rainYield === 0 && w.storageML === 0 && near(w.outsideRaw - o.outsideRaw, o.rainYield), 'MLD more');
+    }
+    if ((w = tryIt(function (x) { x.reusePct = 0; }))) {
+      add(C, 'No wastewater reused', 'Recycled water falls to zero and water needed from outside rises by the same amount.', w.outsideRaw - o.outsideRaw, o.recycled,
+        w.recycled === 0 && near(w.outsideRaw - o.outsideRaw, o.recycled), 'MLD more');
+    }
+    if ((w = tryIt(function (x) { x.lossPct = 0; })) && o.total > 0) {
+      add(C, 'No network losses', 'Total demand falls to the water used at the tap.', ch(w.total, o.total), -v.lossPct / 100, near(w.total / o.total, L), 'pct');
+    }
+    if ((w = tryIt(function (x) { x.dcMW *= 1.1; })) && o.dc.mwh > 0) {
+      add(C, 'Data centre IT load up by 10%', 'Its electricity, its solar land and its cooling water all rise by exactly 10%.', ch(w.dc.mwh, o.dc.mwh), 0.1,
+        near(w.dc.mwh, o.dc.mwh * 1.1) && near(w.dc.solar.acres, o.dc.solar.acres * 1.1) && near(w.dc.waterTap, o.dc.waterTap * 1.1), 'pct');
+    }
+    if ((w = tryIt(function (x) { x.pue = x.pue * 12 / 13; })) && o.dc.mwh > 0) {
+      add(C, 'PUE cut by one thirteenth (1.3 to 1.2 at the paper’s value)', 'Data centre electricity falls by the same fraction, about 7.7%.', ch(w.dc.mwh, o.dc.mwh), -1 / 13, near(w.dc.mwh / o.dc.mwh, 12 / 13), 'pct');
+    }
+    if ((w = tryIt(function (x) { x.wue += 0.1; }))) {
+      var want3 = v.dcMW * 1000 * 24 * 0.1 / L / 1e6;
+      add(C, 'Cooling water up by 0.1 litres per kWh', 'Data centre water rises by IT load × 24 hours × 0.1, plus losses. All of it is non drinking water.', w.W.dc - o.W.dc, want3,
+        near(w.W.dc - o.W.dc, want3) && near(w.nonpot - o.nonpot, want3) && near(w.potable, o.potable), 'MLD more');
+    }
+    if ((w = tryIt(function (x) { x.homeEpi1 += 10; }))) {
+      var want2 = o.area.res * 10 / 365 / 1000;
+      add(C, 'Homes one star limit up by 10 kWh per m² a year', 'Homes energy rises by home floor area × 10 ÷ 365. Businesses and the data centre do not change.', w.E.res - o.E.res, want2,
+        near(w.E.res - o.E.res, want2) && near(w.E.bus, o.E.bus) && near(w.E.dc, o.E.dc), 'MWh a day more');
+    }
+    if ((w = tryIt(function (x) { x.solarYield *= 2; })) && o.solar.acres > 0) {
+      add(C, 'Solar output doubled', 'Every solar capacity and land figure halves.', ch(w.solar.acres, o.solar.acres), -0.5, near(w.solar.acres, o.solar.acres / 2) && near(w.dc.solar.mwp, o.dc.solar.mwp / 2), 'pct');
+    }
+    if ((w = tryIt(function (x) { x.awg += 0.1; }))) {
+      var p = o.awg.phases;
+      add(C, 'Electric machines use 0.1 kWh more per litre', 'Phase 1 electricity does not change, as it has no machines. Phase 3 rises by its machine output × 0.1.', w.awg.phases[2].mwh - p[2].mwh, p[2].vc * 0.1,
+        near(w.awg.phases[0].mwh, p[0].mwh) && near(w.awg.phases[1].mwh - p[1].mwh, p[1].vc * 0.1) && near(w.awg.phases[2].mwh - p[2].mwh, p[2].vc * 0.1), 'MWh a day more');
+    }
+    if ((w = tryIt(function (x) { x.siteAcres *= 2; x.dcMW *= 2; })) && o.total > 0) {
+      add('Scale', 'Site area and data centre both doubled', 'With the same land split and FSI, people, water, rain storage and energy all double.', ch(w.total, o.total), 1,
+        near(w.residents, 2 * o.residents) && near(w.total, 2 * o.total) && near(w.E.total, 2 * o.E.total) && near(w.storageML, 2 * o.storageML), 'pct');
+    }
+    return T;
+  }
+
+  var api = {
+    MONTHS: MONTHS, DAYS: DAYS, CHENNAI_RAIN: CHENNAI_RAIN, GROUPS: GROUPS, INPUTS: INPUTS, RAIN: RAIN,
+    PLANS: PLANS, DESIGNS: DESIGNS, LAND_IDS: LAND_IDS,
+    byId: byId, defaults: defaults, validate: validate, compute: compute, clone: clone, sum: sum,
+    paperCheck: paperCheck, responseTests: responseTests, round: rnd
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.ArivagamModel = api;
+})(this);
+
+</script>
+<script>
+/* Community Data Centre Builder, Arivagam edition. The city comes from model.js (the Arivagam scenario model). */
+(function () {
+'use strict';
+const $ = s => document.querySelector(s);
+const M = window.ArivagamModel;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmt = (v, d = 0) => Number(v).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+const cr = v => { if (Math.abs(v) < 1) return '₹0'; const a = Math.abs(v), s = v < 0 ? '−' : ''; if (a >= 1e7) return s + '₹' + fmt(a / 1e7, a >= 1e9 ? 0 : 1) + ' Cr'; return s + '₹' + fmt(a / 1e5, 1) + ' L'; };
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+/* ---------------- constants ---------------- */
+const SOLAR_DAY = 4, ACRES_MWP = 4.5, CO2 = 0.71, GRID_WATER = 2.2, LIQUID = 0.8, HEAT_PER_L = 0.9, LOSS = 0.15;
+const COOL = { dry: { wue: 0.2, label: 'Dry or hybrid' }, evap: { wue: 1.55, label: 'Evaporative' }, sealed: { wue: 0, label: 'Sealed loop' } };
+// Monthly cooling water shape: more in Chennai's hot months. Sample shape, to be replaced with site data.
+const HOT = [0.85, 0.9, 1.0, 1.12, 1.2, 1.15, 1.05, 1.02, 1.0, 0.95, 0.88, 0.85];
+const DEF = { design: 2, mw: 150, load: 100, cool: 'dry', pue: 1.3, solar: 30, batt: 0, tg: 7.5, tre: 4.5, esc: 3, heat: 5, wprice: 100, fund: 0, hire: 25 };
+let S = { ...DEF }, pinned = null, lastM = null;
+try { const s = JSON.parse(localStorage.getItem('cdcb-arivagam') || 'null'); if (s) for (const k in DEF) if (k in s) S[k] = s[k]; } catch (e) { }
+
+const SUN_RAW = Array.from({ length: 24 }, (_, h) => { const t = h + 0.5; return (t < 6 || t > 18) ? 0 : Math.sin(Math.PI * (t - 6) / 12); });
+const SUN_SUM = SUN_RAW.reduce((a, b) => a + b, 0);
+// Clear sky shape for each hour, scaled so that a day's output is exactly the daily yield per MWp
+const SUN = h => SUN_RAW[h] / SUN_SUM * SOLAR_DAY;
+
+/* ---------------- model ---------------- */
+function model(p) {
+  const c = COOL[p.cool], load = p.load / 100;
+  // the city, with this data centre in it
+  const v = M.defaults(p.design); v.dcMW = p.mw; v.pue = p.pue; v.wue = c.wue;
+  const ok = M.validate(v).ok;
+  const city = M.compute(ok ? v : M.defaults(p.design));
+  const itMWhDay = p.mw * 24 * load, facMWhDay = itMWhDay * p.pue, avgMW = facMWhDay / 24;
+  const annualMWh = facMWhDay * 365;
+  // solar and battery over one average day
+  const mwp = facMWhDay * p.solar / 100 / SOLAR_DAY, battMWh = avgMW * p.batt;
+  const day = []; let soc = battMWh * 0.5, curtail = 0;
+  for (let pass = 0; pass < 3; pass++) {
+    day.length = 0; curtail = 0;
+    for (let h = 0; h < 24; h++) {
+      const sun = mwp * SUN(h), fromSun = Math.min(sun, avgMW);
+      let surplus = sun - fromSun, fromBatt = 0;
+      if (surplus > 0) { const room = battMWh - soc, put = Math.min(room, surplus * 0.92); soc += put; curtail += surplus - put / 0.92; }
+      const rem = avgMW - fromSun;
+      if (rem > 0) { fromBatt = Math.min(rem, soc); soc -= fromBatt; }
+      day.push({ h, load: avgMW, sun, fromSun, fromBatt, fromGrid: avgMW - fromSun - fromBatt });
+    }
+  }
+  const sum = f => day.reduce((a, d) => a + f(d), 0);
+  const cleanDay = sum(d => d.fromSun + d.fromBatt), gridDay = sum(d => d.fromGrid);
+  const hourly = cleanDay / facMWhDay, annualShare = p.solar / 100;
+  const gridMWh = gridDay * 365, reMWh = cleanDay * 365, solarGenMWh = mwp * SOLAR_DAY * 365;
+  const solarAcres = mwp * ACRES_MWP;
+  // water
+  const directMLD = itMWhDay * c.wue / 1000, indirectMLD = gridDay * GRID_WATER / 1000;
+  const evapMLD = itMWhDay * COOL.evap.wue / 1000;
+  const cityWater = city.total - city.W.dc + directMLD / (1 - LOSS), dcShareWater = directMLD / (1 - LOSS) / cityWater;
+  const cityEnergy = city.E.total - city.E.dc + facMWhDay, dcShareEnergy = facMWhDay / cityEnergy;
+  const hs = HOT.reduce((a, b) => a + b, 0);
+  const days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const monthly = HOT.map((f, i) => ({ direct: directMLD * 365 * f / hs * (p.cool === 'sealed' ? 0 : 1), ind: indirectMLD * days[i] }));
+  // water from waste heat (Phase 2 obligation in the paper)
+  const whKL = p.mw * load * LIQUID * p.heat / 100 * 1000 * 24 / HEAT_PER_L / 1000;
+  // emissions
+  const co2 = gridMWh * CO2, co2Annual = annualMWh * (1 - annualShare) * CO2;
+  // jobs (sample coefficients)
+  const ops = Math.round(p.mw * 0.45 + 10), localOps = Math.round(ops * p.hire / 100), constrPeak = Math.round(p.mw * 12);
+  // 20 year bill
+  const waterKLyr = directMLD * 1000 * 365;
+  const years = []; let cum = 0, be = null;
+  for (let y = 1; y <= 20; y++) {
+    const tg = p.tg * Math.pow(1 + p.esc / 100, y - 1);
+    const grid = gridMWh * 1000 * tg, re = solarGenMWh * 1000 * p.tre, water = waterKLyr * p.wprice;
+    const bill = grid + re + water, allGrid = annualMWh * 1000 * tg + water;
+    const net = allGrid - bill; cum += net; if (be === null && cum > 0) be = y;
+    years.push({ y, grid, re, water, bill, allGrid, net, cum });
+  }
+  const pueSaving = p.mw * load * 24 * 365 * Math.max(0, p.pue - 1.2) * 1000 * p.tg;
+  const fundYr = p.fund * 1e5 * p.mw;
+  return { ok, city, c, load, cityWater, solarGenMWh, itMWhDay, facMWhDay, avgMW, annualMWh, mwp, battMWh, day, curtail, hourly, annualShare, gridMWh, reMWh, solarAcres,
+    directMLD, indirectMLD, evapMLD, dcShareWater, dcShareEnergy, cityEnergy, monthly, whKL, co2, co2Annual, ops, localOps, constrPeak, years, be, pueSaving, fundYr };
+}
+
+/* ---------------- design buttons ---------------- */
+$('#designs').innerHTML = M.DESIGNS.map(d => `<button class="mode" type="button" data-design="${d.id}" aria-pressed="false"><span class="k">${d.acres === 100 ? '100 acres' : '1,000 acres'}</span><span class="t">FSI ${d.fsi === 3.5 ? '3.50' : '4.875'}</span><span class="d" id="dd${d.id}"></span></button>`).join('');
+$('#designs').addEventListener('click', e => { const b = e.target.closest('[data-design]'); if (!b) return; S.design = +b.dataset.design; update(); });
+
+/* ---------------- inputs ---------------- */
+const CTRLS = [
+  { g: 'Data centre' },
+  { k: 'mw', label: 'IT load', min: 50, max: 400, step: 10, f: v => v + ' MW', hint: 'Paper: 150 MW anchor data centre in every design' },
+  { k: 'load', label: 'Average load', min: 40, max: 100, step: 5, f: v => v + '%', hint: 'Paper assumes full load all year, an upper bound' },
+  { k: 'pue', label: 'Power usage effectiveness', min: 1.1, max: 1.6, step: 0.01, f: v => v.toFixed(2), hint: 'Paper: 1.3 base, 1.2 target for new halls cooled at the chip' },
+  { k: 'cool', label: 'Heat rejection', seg: [['dry', 'Dry or hybrid'], ['evap', 'Evaporative'], ['sealed', 'Sealed loop']] },
+  { g: 'Energy' },
+  { k: 'solar', label: 'Solar share of energy', min: 0, max: 90, step: 5, f: v => v + '%', hint: 'Contracted over the year. Above about 30% the surplus at noon must be stored to count hourly' },
+  { k: 'batt', label: 'Battery', min: 0, max: 16, step: 1, f: v => v + ' h', hint: 'Hours of average load stored for evening and night' },
+  { k: 'tg', label: 'Grid price', min: 5, max: 12, step: 0.25, f: v => '₹' + v.toFixed(2) + '/kWh', hint: 'Paper: ₹7.50, indicative, to be checked with TNERC tariffs' },
+  { k: 'tre', label: 'Renewable price', min: 2.5, max: 9, step: 0.25, f: v => '₹' + v.toFixed(2) + '/kWh', hint: 'Paper: ₹4.50, indicative, to be checked with TNERC tariffs. Taken here to cover any battery too' },
+  { k: 'esc', label: 'Grid price rise', min: 0, max: 6, step: 0.5, f: v => v + '% a year', hint: 'Sample. Renewable price held fixed under a long contract' },
+  { g: 'Water and heat' },
+  { k: 'heat', label: 'Liquid cooled heat to sorption units', min: 0, max: 20, step: 1, f: v => v + '%', hint: 'Paper: 5% in Phase 2, about 160 kL a day of water from air' },
+  { k: 'wprice', label: 'Bulk water price', min: 40, max: 250, step: 10, f: v => '₹' + v + '/kL', hint: 'Paper: ₹100 assumed pending a Metrowater quote' },
+  { g: 'Deal terms' },
+  { k: 'fund', label: 'Community benefit fund', min: 0, max: 20, step: 1, f: v => '₹' + v + ' lakh/MW/yr', hint: 'Paid by the operator to a city trust each year. Not in the paper' },
+  { k: 'hire', label: 'Local hiring commitment', min: 0, max: 80, step: 5, f: v => v + '%', hint: 'Share of permanent roles filled from Tamil Nadu' }
+];
+function renderSheet() {
+  let h = `<div class="eyebrow">Tamil Nadu as host and planner</div><h2>Arivagam data centre</h2><p class="site">Anchor data centre of the Arivagam AI City. The city design is chosen above.</p>`, open = false;
+  for (const c of CTRLS) {
+    if (c.g) { h += (open ? '</div>' : '') + `<div class="grp"><span class="eyebrow">${c.g}</span>`; open = true; continue; }
+    const id = 'in-' + c.k;
+    if (c.seg) {
+      h += `<div class="ctl"><div class="row"><label id="${id}-l">${c.label}</label></div><div class="seg" role="group" aria-labelledby="${id}-l">` +
+        c.seg.map(([v, t]) => `<button type="button" data-k="${c.k}" data-v="${v}" aria-pressed="${S[c.k] === v}">${t}</button>`).join('') + `</div></div>`;
+    } else {
+      h += `<div class="ctl"><div class="row"><label for="${id}">${c.label}</label><output id="${id}-o">${c.f(S[c.k])}</output></div>
+        <input type="range" id="${id}" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${S[c.k]}">
+        ${c.hint ? `<div class="hint">${c.hint}</div>` : ''}</div>`;
+    }
+  }
+  h += `</div><div class="acts"><button class="btn primary" id="pinBtn" type="button">${pinned ? 'Update baseline' : 'Pin as baseline'}</button><button class="btn" id="resetBtn" type="button">Reset to the paper</button></div>`;
+  $('#sheet').innerHTML = h;
+  $('#sheet').querySelectorAll('input[type=range]').forEach(el => {
+    setFill(el);
+    el.addEventListener('input', () => { const c = CTRLS.find(x => x.k === el.dataset.k); S[c.k] = parseFloat(el.value); $('#' + el.id + '-o').textContent = c.f(S[c.k]); setFill(el); update(); });
+  });
+  $('#sheet').querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    S[b.dataset.k] = b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); update();
+  }));
+  $('#pinBtn').addEventListener('click', () => { pinned = kpiValues(); $('#pinBtn').textContent = 'Update baseline'; update(); });
+  $('#resetBtn').addEventListener('click', () => { S = { ...DEF }; pinned = null; renderSheet(); update(); });
+}
+function setFill(el) { el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%'); }
+
+/* ---------------- charts ---------------- */
+function niceStep(max, n) { const raw = max / n, mag = Math.pow(10, Math.floor(Math.log10(raw || 1))), x = raw / mag; return (x <= 1 ? 1 : x <= 2 ? 2 : x <= 2.5 ? 2.5 : x <= 5 ? 5 : 10) * mag; }
+function niceMax(v) { if (v <= 0) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))), m = v / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }
+function areaChart(day) {
+  const W = 560, H = 250, L = 46, R = 12, T = 14, B = 30, iw = W - L - R, ih = H - T - B;
+  const raw = Math.max(...day.map(d => Math.max(d.load, d.sun))) * 1.05, st = niceStep(raw, 4), nT = Math.ceil(raw / st), mx = st * nT;
+  const X = h => L + h / 23 * iw, Y = v => T + ih - v / mx * ih;
+  const stackPath = (f0, f1) => { const top = day.map(d => [X(d.h), Y(f1(d))]), bot = day.map(d => [X(d.h), Y(f0(d))]).reverse(); return 'M' + top.map(p => p.join(',')).join('L') + 'L' + bot.map(p => p.join(',')).join('L') + 'Z'; };
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Supply over an average day">`;
+  for (let i = 0; i <= nT; i++) { const v = st * i, y = Y(v); s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--line-soft)"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--mono)">${fmt(v)}</text>`; }
+  [0, 6, 12, 18, 23].forEach(h => { s += `<text x="${X(h)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--mono)">${String(h).padStart(2, '0')}:00</text>`; });
+  s += `<text x="${L}" y="${T - 2}" font-size="10.5" fill="var(--ink-3)" font-family="var(--mono)">MW</text>`;
+  s += `<path d="${stackPath(() => 0, d => d.fromSun)}" fill="var(--sun)" fill-opacity=".55"/>`;
+  s += `<path d="${stackPath(d => d.fromSun, d => d.fromSun + d.fromBatt)}" fill="var(--accent)" fill-opacity=".45"/>`;
+  s += `<path d="${stackPath(d => d.fromSun + d.fromBatt, d => d.load)}" fill="var(--grid)" fill-opacity=".35"/>`;
+  s += `<path d="M${day.map(d => X(d.h) + ',' + Y(d.sun)).join('L')}" fill="none" stroke="var(--sun)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  s += `<path d="M${day.map(d => X(d.h) + ',' + Y(d.load)).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2"/></svg>`;
+  return s;
+}
+function waterChart(monthly) {
+  const W = 440, H = 250, L = 48, R = 10, T = 14, B = 30, iw = W - L - R, ih = H - T - B;
+  const tot = monthly.map(m => m.direct + m.ind), raw = Math.max(...tot, 1e-9) * 1.08, st = niceStep(raw, 4), nT = Math.ceil(raw / st), mx = st * nT;
+  const bw = iw / 12 * 0.64, X = i => L + (i + 0.5) * iw / 12, Y = v => T + ih - v / mx * ih;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly water use, direct and indirect">`;
+  s += `<rect x="${X(2) - iw / 24}" y="${T}" width="${iw / 12 * 3}" height="${ih}" fill="var(--water-soft)" opacity=".7"/><text x="${X(3)}" y="${T + 12}" text-anchor="middle" font-size="10" fill="var(--water)" font-family="var(--mono)">hot, dry months</text>`;
+  for (let i = 0; i <= nT; i++) { const v = st * i, y = Y(v); s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--line-soft)"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="var(--ink-3)" font-family="var(--mono)">${fmt(v, st < 1 ? 1 : 0)}</text>`; }
+  monthly.forEach((m, i) => {
+    const y1 = Y(m.ind), y2 = Y(m.ind + m.direct);
+    s += `<rect x="${X(i) - bw / 2}" y="${y1}" width="${bw}" height="${T + ih - y1}" fill="var(--grid)" fill-opacity=".45" rx="1.5"/>`;
+    if (m.direct > 0) s += `<rect x="${X(i) - bw / 2}" y="${y2}" width="${bw}" height="${y1 - y2}" fill="var(--water)" rx="1.5"/>`;
+    s += `<text x="${X(i)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="var(--ink-3)" font-family="var(--mono)">${'JFMAMJJASOND'[i]}</text>`;
+  });
+  return s + `<text x="${L}" y="${T - 2}" font-size="10.5" fill="var(--ink-3)" font-family="var(--mono)">ML / month</text></svg>`;
+}
+function moneyChart(years) {
+  const W = 900, H = 280, L = 70, R = 16, T = 18, B = 32, iw = W - L - R, ih = H - T - B;
+  const vals = years.flatMap(y => [y.net, y.cum]);
+  let hi = Math.max(0, ...vals), lo = Math.min(0, ...vals);
+  const span = niceMax((hi - lo) || 1), step = span / 5;
+  hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step; if (hi === lo) hi = lo + step;
+  const n = years.length, X = i => L + (i + 0.5) * iw / n, Y = v => T + (hi - v) / (hi - lo) * ih, bw = iw / n * 0.55;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Annual and cumulative saving on an all grid supply over 20 years">`;
+  for (let v = lo; v <= hi + 1e-6; v += step) { const y = Y(v); s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${Math.abs(v) < 1e-6 ? 'var(--ink-3)' : 'var(--line-soft)'}"/><text x="${L - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--ink-3)" font-family="var(--mono)">${cr(v)}</text>`; }
+  years.forEach((y, i) => {
+    const y0 = Y(0), y1 = Y(y.net);
+    s += `<rect x="${X(i) - bw / 2}" y="${Math.min(y0, y1)}" width="${bw}" height="${Math.max(1, Math.abs(y1 - y0))}" fill="${y.net >= 0 ? 'var(--good)' : 'var(--bad)'}" fill-opacity=".75" rx="2"><title>Year ${y.y}: ${cr(y.net)}</title></rect>`;
+    s += `<text x="${X(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="var(--mono)">Y${y.y}</text>`;
+  });
+  s += `<path d="M${years.map((y, i) => X(i) + ',' + Y(y.cum)).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
+  const last = years[n - 1];
+  s += `<text x="${X(n - 1) - 8}" y="${Y(last.cum) - 10}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)" font-family="var(--mono)">${cr(last.cum)}</text></svg>`;
+  return s;
+}
+
+/* ---------------- schematic ---------------- */
+function node(x, y, w, h, title, val, col, soft) {
+  return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${soft}" stroke="${col}" stroke-width="1.4"/><text x="${x + 10}" y="${y + 18}" font-size="11" font-family="var(--mono)" fill="var(--ink-3)" letter-spacing=".06em">${title}</text><text x="${x + 10}" y="${y + h - 11}" font-size="17" font-weight="700" font-family="var(--body)" fill="var(--ink)">${val}</text></g>`;
+}
+function flow(d, col, w) { return `<path class="flow" d="${d}" stroke="${col}" stroke-opacity=".28" stroke-width="${w}"/><path class="flow anim" d="${d}" stroke="${col}" stroke-width="${Math.max(1.6, w * 0.45)}"/>`; }
+function renderSchematic(m) {
+  const sw = v => clamp(2 + v * 14, 2, 16);
+  let s = '';
+  s += flow('M150 70 C220 70 220 165 250 165', 'var(--sun)', sw(m.hourly));
+  s += flow('M150 190 C210 190 210 190 250 190', 'var(--grid)', sw(1 - m.hourly));
+  s += flow('M150 310 C220 310 220 215 250 215', 'var(--water)', sw(Math.min(1, m.directMLD / 5.6)));
+  const outs = [[60, 'Share of city energy', fmt(100 * m.dcShareEnergy) + '%'], [140, 'Water from air', fmt(m.whKL) + ' kL/day'], [220, 'Local jobs', fmt(m.localOps) + ' of ' + fmt(m.ops)], [300, 'Solar land', fmt(m.solarAcres) + ' acres']];
+  outs.forEach(([y]) => { s += flow(`M400 190 C425 190 425 ${y} 448 ${y}`, 'var(--accent)', 2.4); });
+  s += node(20, 40, 130, 62, 'SOLAR + BATTERY', fmt(m.mwp) + ' MWp', 'var(--sun)', 'var(--sun-soft)');
+  s += node(20, 160, 130, 62, 'GRID DRAW', fmt(m.gridMWh / 1000) + ' GWh/yr', 'var(--grid)', 'var(--grid-soft)');
+  s += node(20, 280, 130, 62, 'COOLING WATER', fmt(m.directMLD, 2) + ' MLD', 'var(--water)', 'var(--water-soft)');
+  s += `<g><rect x="250" y="118" width="150" height="144" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>`;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) s += `<rect x="${266 + c * 30}" y="${134 + r * 26}" width="24" height="18" rx="2" fill="var(--surface-2)" stroke="var(--line)"/>`;
+  s += `<text x="325" y="232" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${fmt(S.mw)} MW IT</text><text x="325" y="248" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--ink-3)">${m.c.label.toUpperCase()} · PUE ${S.pue.toFixed(2)}</text></g>`;
+  outs.forEach(([y, t, v]) => { s += `<g><rect x="448" y="${y - 22}" width="140" height="44" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="460" y="${y - 5}" font-size="10.5" font-family="var(--mono)" fill="var(--ink-3)">${t.toUpperCase()}</text><text x="460" y="${y + 13}" font-size="14" font-weight="700" fill="var(--ink)">${v}</text></g>`; });
+  s += `<text x="325" y="300" text-anchor="middle" font-size="12" fill="var(--ink-2)">${fmt(m.co2 / 1000)} kt CO₂e/yr</text><text x="325" y="318" text-anchor="middle" font-size="12" fill="var(--ink-2)">${fmt(100 * m.hourly)}% clean, hour by hour</text>`;
+  $('#schem').innerHTML = s;
+}
+
+/* ---------------- KPIs ---------------- */
+function kpiValues() { const m = lastM; return { mwh: m.facMWhDay, hourly: m.hourly, acres: m.solarAcres, water: m.directMLD, co2: m.co2, bill: m.years[0].bill }; }
+function delta(key, v, f, goodDown) {
+  if (!pinned) return '';
+  const d = v - pinned[key];
+  if (Math.abs(d) / (Math.abs(pinned[key]) || 1) < 0.005) return `<span class="dl flat">= baseline</span>`;
+  const up = d > 0, cls = goodDown ? (up ? 'up' : 'down') : (up ? 'upg' : 'downb');
+  return `<span class="dl ${cls}">${up ? '▲' : '▼'} ${f(Math.abs(d))} vs baseline</span>`;
+}
+function renderKPIs(m) {
+  const items = [
+    { l: 'Facility electricity', v: `${fmt(m.facMWhDay)}<small>MWh a day</small>`, r: `${fmt(100 * m.dcShareEnergy)}% of the city’s energy`, d: delta('mwh', m.facMWhDay, v => fmt(v) + ' MWh', true) },
+    { l: 'Clean power, hour by hour', v: `${fmt(100 * m.hourly)}<small>%</small>`, r: `against ${S.solar}% contracted over the year`, d: delta('hourly', m.hourly, v => fmt(100 * v) + ' pts', false) },
+    { l: 'Solar land, contracted share', v: `${fmt(m.solarAcres)}<small>acres</small>`, r: `${fmt(m.mwp)} MWp · ${fmt(m.solarAcres / M.DESIGNS[S.design].acres, 1)} times the site`, d: delta('acres', m.solarAcres, v => fmt(v) + ' ac', true) },
+    { l: 'Cooling water on site', v: `${fmt(m.directMLD, 2)}<small>MLD</small>`, r: `${fmt(100 * m.dcShareWater, 1)}% of city water · evaporative ${fmt(m.evapMLD, 1)}`, d: delta('water', m.directMLD, v => fmt(v, 2) + ' MLD', true) },
+    { l: 'Emissions from grid power', v: `${fmt(m.co2 / 1000)}<small>kt CO₂e/yr</small>`, r: `counted hour by hour · ${fmt(m.co2Annual / 1000)} kt if counted over the year`, d: delta('co2', m.co2, v => fmt(v / 1000) + ' kt', true) },
+    { l: 'Power and water bill, year 1', v: cr(m.years[0].bill).replace(' Cr', '<small>crore</small>'), r: `against ${cr(m.years[0].allGrid)} all grid`, d: delta('bill', m.years[0].bill, cr, true) }
+  ];
+  $('#kpis').innerHTML = items.map(i => `<div class="kpi"><span class="l">${i.l}</span><span class="v num">${i.v}</span><span class="r">${i.r}</span>${i.d}</div>`).join('');
+}
+
+/* ---------------- panels ---------------- */
+function renderCity(m) {
+  const o = m.city, d = M.DESIGNS[S.design];
+  M.DESIGNS.forEach(x => { const c = M.compute(M.defaults(x.id)); $('#dd' + x.id).textContent = fmt(Math.round(c.residents / 100) * 100) + ' residents · ' + fmt(c.total, 1) + ' MLD'; });
+  document.querySelectorAll('[data-design]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.design === S.design)));
+  $('#citySub').textContent = `${d.label}, worked out by the Arivagam scenario model with this data centre in it, at the paper’s other assumptions.`;
+  const f = [];
+  if (!m.ok) f.push(`<span class="chip bad">Data centre too large for this design’s floor space</span>`);
+  if (o.dc.floorFsi != null && o.dc.floorFsi > d.fsi) f.push(`<span class="chip warn">Data centre floor is FSI ${fmt(o.dc.floorFsi, 1)} on its own land: needs CMDA pooling</span>`);
+  else f.push(`<span class="chip ok">Data centre floor fits its land</span>`);
+  $('#cityFlags').innerHTML = f.join('');
+  $('#ctx').innerHTML = [
+    [fmt(Math.round(o.residents / 100) * 100), 'residents'], [fmt(Math.round(o.workers / 100) * 100), 'workers'],
+    [fmt(m.cityWater, 1) + ' MLD', 'city water a day, data centre included'], [fmt(m.cityEnergy) + ' MWh', 'city energy a day, data centre included']
+  ].map(([b, s]) => `<div><b class="num">${b}</b><span>${s}</span></div>`).join('');
+}
+function renderEnergy(m) {
+  $('#eSub').textContent = `An average day. The data centre runs at a steady ${S.load}% of its IT load, day and night. Solar covers part of the day and charges any battery, and the grid supplies the rest. ${m.c.label} heat rejection at ${m.c.wue} litres per kWh of IT energy.`;
+  const f = [];
+  f.push(m.hourly < 0.5 ? `<span class="chip warn">${fmt(100 * m.hourly)}% clean hour by hour</span>` : `<span class="chip ok">${fmt(100 * m.hourly)}% clean hour by hour</span>`);
+  if (m.curtail > 0.02 * m.facMWhDay) f.push(`<span class="chip warn">${fmt(m.curtail)} MWh of solar spilled each day: add battery</span>`);
+  f.push(S.cool === 'evap' ? `<span class="chip bad">Evaporative: ${fmt(m.evapMLD, 1)} MLD, while the city buys ${fmt(100 * m.city.outside / m.city.total)}% of its water</span>` : S.cool === 'sealed' ? `<span class="chip ok">Close to zero cooling water</span>` : `<span class="chip ok">Low cooling water</span>`);
+  $('#eFlags').innerHTML = f.join('');
+  $('#chartDay').innerHTML = areaChart(m.day);
+  $('#chartWater').innerHTML = waterChart(m.monthly);
+}
+function renderMoney(m) {
+  $('#mSub').textContent = `What the data centre pays for power and water each year, against buying all its power from the grid. Grid power rises ${S.esc}% a year and the renewable contract stays at ₹${S.tre.toFixed(2)} per kWh. Water is bought at ₹${S.wprice} per kL.`;
+  const last = m.years[19], f = [];
+  f.push(last.cum >= 0 ? `<span class="chip ok">Saves ${cr(last.cum)} over 20 years</span>` : `<span class="chip bad">Costs ${cr(-last.cum)} more over 20 years</span>`);
+  if (S.pue > 1.2) f.push(`<span class="chip warn">PUE 1.2 would save about ${cr(m.pueSaving)} a year at the grid price</span>`);
+  $('#mFlags').innerHTML = f.join('');
+  $('#chartMoney').innerHTML = moneyChart(m.years);
+  const pick = [1, 5, 10, 15, 20].map(i => m.years[i - 1]);
+  const rows = [['Grid power', y => y.grid], ['Renewable power', y => y.re], ['Water', y => y.water], ['Total bill', y => y.bill, 'tot'], ['All grid bill', y => y.allGrid], ['Saving', y => y.net, 'tot'], ['Cumulative saving', y => y.cum, 'tot']];
+  $('#stmt').innerHTML = `<div class="eyebrow" style="margin-bottom:6px">Bill · ₹ crore</div><table class="t num"><thead><tr><th></th>${pick.map(y => `<th>Y${y.y}</th>`).join('')}</tr></thead><tbody>` +
+    rows.map(([n, fn, c]) => `<tr class="${c || ''}"><td>${n}</td>${pick.map(y => { const v = fn(y); return `<td class="${v < 0 ? 'neg' : ''}">${fmt(v / 1e7)}</td>`; }).join('')}</tr>`).join('') + `</tbody></table>`;
+  $('#side').innerHTML = `<div><div class="eyebrow" style="margin-bottom:4px">Supply in numbers</div>
+    <div class="mini"><span>Solar to contract</span><b>${fmt(m.mwp)} MWp</b></div>
+    <div class="mini"><span>Battery</span><b>${fmt(m.battMWh)} MWh</b></div>
+    <div class="mini"><span>Grid draw</span><b>${fmt(m.gridMWh / 1000)} GWh/yr</b></div>
+    <div class="mini"><span>Saving at PUE 1.2</span><b>${S.pue > 1.2 ? cr(m.pueSaving) + '/yr' : 'already there'}</b></div>
+    <div class="mini"><span>Community fund</span><b>${m.fundYr ? cr(m.fundYr) + '/yr' : 'none offered'}</b></div></div>
+    <div><div class="eyebrow">Permanent roles filled locally</div><div class="gauge"><span style="width:${S.hire}%"></span></div><div class="mini" style="border:0"><span>${fmt(m.localOps)} of ${fmt(m.ops)} roles · ${fmt(m.constrPeak)} at construction peak</span><b>${S.hire}%</b></div></div>`;
+}
+function renderLedger(m) {
+  const sc = v => clamp(v, 0, 5);
+  const rows = [
+    ['Jobs & skills', 'Tamil Nadu workers', sc(S.hire < 20 ? 3 : S.hire < 40 ? 2 : 1), `${fmt(m.ops - m.localOps)} of ${fmt(m.ops)} permanent roles filled from outside`, sc(m.localOps / 15 + m.constrPeak / 900), `${fmt(m.localOps)} local permanent roles, ${fmt(m.constrPeak)} at construction peak`],
+    ['Public finance', 'the State', sc(m.fundYr ? 1 : 2.5), m.fundYr ? 'Fund agreed. Any State incentives are not yet costed' : 'No community fund. Any State incentives are not yet costed', sc(m.fundYr / 3e7), m.fundYr ? `${cr(m.fundYr)}/yr to a city trust` : 'None offered'],
+    ['Electricity', 'Tamil Nadu grid', sc(m.gridMWh / 1e6 * 2.5), `${fmt(m.gridMWh / 1000)} GWh/yr from the grid, ${fmt(100 * m.dcShareEnergy)}% of city energy`, sc(m.hourly * 5), `${fmt(100 * m.hourly)}% of its power clean hour by hour`],
+    ['Water', 'Chennai Metrowater customers', sc(m.directMLD * 1.5 + m.indirectMLD / 4), `${fmt(m.directMLD, 2)} MLD on site and ${fmt(m.indirectMLD, 1)} MLD at power stations`, sc(m.whKL / 80 + (S.cool === 'sealed' ? 1.5 : 0)), `${fmt(m.whKL)} kL a day of water from air from waste heat`],
+    ['Climate & air', 'everyone', sc(m.co2 / 2e5), `${fmt(m.co2 / 1000)} kt CO₂e/yr from coal heavy grid power`, sc(m.hourly * 5), `${S.solar}% solar contracted, ${fmt(100 * m.hourly)}% matched hour by hour`],
+    ['Land & amenity', 'farmers near solar parks', sc(m.solarAcres / 2000), `${fmt(m.solarAcres)} acres of solar, ${fmt(m.solarAcres / M.DESIGNS[S.design].acres, 1)} times the city site`, sc(1), `${fmt(S.mw * 1000 / M.byId('dcKwM2').def)} m² of data centre floor on ${fmt(M.PLANS[M.DESIGNS[S.design].acres].landDC)}% of the site`],
+    ['Digital access', 'city residents and firms', sc(1), 'Most capacity may serve users far away', sc(2.5), 'Compute in Tamil Nadu for the State, start ups and research'],
+    ['Governance & equity', 'residents', sc((S.fund === 0 ? 1.5 : 0.5) + (S.pue > 1.25 ? 1 : 0) + (S.cool === 'evap' ? 1 : 0)), S.fund === 0 ? 'No benefit fund, and operating terms not yet public' : 'Terms agreed but not yet public', sc(3), 'Meters, a public dashboard and obligations in the lease (paper)']
+  ];
+  $('#ledger').innerHTML = rows.map(([d, who, h, ht, b, bt]) => `<div class="lrow">
+    <div class="side h"><div class="barw"><span style="width:${h / 5 * 100}%"></span></div><p>${esc(ht)}</p></div>
+    <div class="dom">${d}<small>${fmt(h, 1)} · ${fmt(b, 1)} · ${esc(who)}</small></div>
+    <div class="side b"><div class="barw"><span style="width:${b / 5 * 100}%"></span></div><p>${esc(bt)}</p></div></div>`).join('');
+}
+function renderChecks(m) {
+  const L = [], o = m.city, d = M.DESIGNS[S.design];
+  L.push(S.pue <= 1.2 ? ['ok', '✓', `PUE of ${S.pue.toFixed(2)}`, 'Measure it in the hottest months as well as over the year.'] : ['warn', '~', `Set a PUE limit of 1.2 or better`, `At ${S.pue.toFixed(2)}, reaching 1.2 would save about ${cr(m.pueSaving)} a year at the grid price. Measure it in the hottest months as well as over the year.`]);
+  if (S.cool === 'evap') L.push(['bad', '!', 'Set a site wide water use limit that rules out evaporative towers', `Evaporative cooling would use ${fmt(m.evapMLD, 1)} MLD, against ${fmt(m.evapMLD * COOL.dry.wue / COOL.evap.wue, 2)} MLD with dry or hybrid heat rejection. With it, the city would buy ${fmt(o.outside, 1)} MLD from outside.`]);
+  else L.push(['ok', '✓', 'Verified site wide water use limit', 'Cover any evaporative operation. Prefer sealed loops that evaporate no water.']);
+  L.push(m.hourly < 0.6 ? ['warn', '~', `Clean power is ${fmt(100 * m.hourly)}% hour by hour`, `Annual certificates would show ${S.solar}%. Require a rising share matched hour by hour, with storage or wind for the night.`] : ['ok', '✓', `Clean power ${fmt(100 * m.hourly)}% hour by hour`, 'Write the hourly share and its reporting into the power contract.']);
+  L.push(['warn', '~', 'Contract renewable power before allotment', `Matching a year’s energy with solar needs about ${fmt(m.facMWhDay / SOLAR_DAY)} MWp of solar on ${fmt(m.facMWhDay / SOLAR_DAY * ACRES_MWP)} acres, mostly off site.`]);
+  if (o.dc.floorFsi != null && o.dc.floorFsi > d.fsi) L.push(['bad', '!', 'Confirm CMDA allows floor space to be pooled', `The data centre’s 300,000 m² is an FSI of about ${fmt(o.dc.floorFsi, 1)} on its own land.`]);
+  L.push(S.heat >= 5 ? ['ok', '✓', 'Waste heat for water from air', `${S.heat}% of liquid cooled heat gives about ${fmt(m.whKL)} kL a day, once the waste heat pilot passes Gate 1.`] : ['warn', '~', 'Supply waste heat for sorption units', 'The paper asks for at least 5% of liquid cooled heat in Phase 2.']);
+  L.push(['ok', '✓', 'Recover cooling coil condensate', 'From Phase 1, subject to the minimum verified collection in the paper.']);
+  if (S.fund === 0) L.push(['warn', '~', 'Consider a community benefit fund', `₹5 lakh per MW a year would give ${cr(5e5 * S.mw)} a year to a city trust.`]);
+  if (S.hire < 40) L.push(['warn', '~', 'Local hiring commitment is low', 'Ask for 40% or more, with a training partnership with local colleges.']);
+  L.push(['ok', '✓', 'Embodied carbon and groundwater', 'Set a limit on embodied carbon in the tender. Draw no groundwater for routine supply.']);
+  L.push(['ok', '✓', 'Publish the deal and the meters', 'Terms, incentives, energy and water data on the public dashboard.']);
+  $('#checks').innerHTML = L.map(([c, i, t, dd]) => `<li><span class="ic ${c}">${i}</span><div><b>${esc(t)}</b><span>${esc(dd)}</span></div></li>`).join('');
+}
+
+/* ---------------- main ---------------- */
+function update() {
+  const m = model(S); lastM = m;
+  renderSchematic(m); renderKPIs(m); renderCity(m); renderEnergy(m); renderMoney(m); renderLedger(m); renderChecks(m);
+  try { localStorage.setItem('cdcb-arivagam', JSON.stringify(S)); } catch (e) { }
+}
+renderSheet(); update();
+})();
+
+</script>
+</body>
+</html>
