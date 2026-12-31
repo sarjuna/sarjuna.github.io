@@ -758,9 +758,11 @@
 .theme-go { margin-top: auto; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-light); border-bottom: 1px solid rgba(232,184,106,.5); align-self: flex-start; padding-bottom: 2px; }
 .theme-go::after { content: "  \2192"; }
 @media (max-width: 960px) { .theme-cards { grid-template-columns: 1fr; } }
+.about-body a { color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gold); transition: color .2s ease; }
+.about-body a:hover { color: var(--gold); }
 .policy { background: var(--cream); padding: 6rem; }
 .policy-intro { max-width: 680px; font-size: 1.02rem; color: var(--text-mid); line-height: 1.8; font-weight: 300; margin-bottom: 2.75rem; }
-.policy-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+.policy-groups { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 860px; gap: 1.5rem; align-items: start; }
 .policy-group { background: var(--white); border-top: 3px solid var(--gold); padding: 2rem 1.9rem 1.6rem; }
 .policy-group h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 600; color: var(--navy); margin-bottom: .3rem; }
 .policy-group .pg-tag { font-family: 'DM Mono', monospace; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 1.2rem; }
@@ -791,9 +793,10 @@
 
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">Entrepreneur · Researcher · Innovator</p>
+    <p class="hero-eyebrow">Academic · Entrepreneur · Advisor</p>
     <h1 class="hero-name">Dr Arjuna<br><span>Sathiaseelan</span></h1>
     <div class="hero-title">
+      <strong>Tech Policy Advisor to Governments</strong>
       <strong>CEO &amp; Co-Founder, Flipped.ai</strong>
       <strong>Co-lead, Space Economy Initiative, Cambridge Judge Business School</strong>
       <strong>Technical Lead, Frugal AI Hub, Cambridge Judge Business School</strong>
@@ -840,8 +843,9 @@
     </div>
     <div class="about-body">
       <p>Dr. Arjuna Sathiaseelan is a computer scientist, social entrepreneur and humanitarian technologist whose career has been defined by a single, consistent mission: ensuring that the internet and the opportunities it confers are accessible to every person on earth, regardless of geography, income or language.</p>
-      <p>At Cambridge Judge Business School, he co-leads the Space Economy Initiative, advancing affordable, inclusive and sustainable access to space, and serves as Technical Lead of the Frugal AI Hub, championing technologies that are lean, local and low cost for communities in resource constrained environments.</p>
-      <p>As CEO and Co-Founder of GAIUS Networks / Flipped.ai, a NYU spinout, Arjuna has built an AI powered talent intelligence platform trusted by enterprises worldwide. He is also the Founder of the Saving Voices Initiative, applying open source frugal AI to preserve endangered languages at risk of disappearing within a generation.</p>
+      <p>At <a href="https://www.jbs.cam.ac.uk" target="_blank" rel="noopener">Cambridge Judge Business School</a>, he co-leads the <a href="https://www.jbs.cam.ac.uk/centres/india-global-business/space-economy-initiative/" target="_blank" rel="noopener">Space Economy Initiative</a>, advancing affordable, inclusive and sustainable access to space, and serves as Technical Lead of the <a href="https://www.frugalai.org" target="_blank" rel="noopener">Frugal AI Hub</a>, championing technologies that are lean, local and low cost for communities in resource constrained environments.</p>
+      <p>As CEO and Co-Founder of GAIUS Networks / <a href="https://www.flipped.ai" target="_blank" rel="noopener">Flipped.ai</a>, a NYU spinout, Arjuna has built an AI powered talent intelligence platform trusted by enterprises worldwide. He is also the Founder of the <a href="https://www.savingvoices.org" target="_blank" rel="noopener">Saving Voices Initiative</a>, applying open source frugal AI to preserve endangered languages at risk of disappearing within a generation.</p>
+      <p>He advises the Tamil Nadu Government AI and IT Ministry on AI policy. He is also an Advisor to <a href="https://www.maargin.in" target="_blank" rel="noopener">Maargin</a>.</p>
       <p>A recognised voice on global connectivity, he founded and chaired the IRTF Global Access to the Internet for All (GAIA) research group, influencing internet standardisation to be more inclusive and connecting over one million marginalised users to the internet through community network initiatives worldwide. His membership of the Internet Research Steering Group at the IETF placed him at the highest levels of global internet governance.</p>
       <p>Arjuna holds a PhD in Networking from King's College London (2005), an MSc in Computing and Internet Systems from King's College London (2001), and a Bachelor's in Computer Science and Engineering from NIT Trichy, India (2000).</p>
       <p>He was awarded the prestigious King's Distinguished Alumni International Impact Award (2026) and the Distinguished Alumni Achiever Award from NIT Trichy (2016).</p>
@@ -878,21 +882,10 @@
   <p class="section-label">Policy</p>
   <h2 class="section-heading">Policy contributions</h2>
   <div class="divider"></div>
-  <p class="policy-intro">Research matters most when governments, regulators and standards bodies can use it. These are the places where the work has fed into policy.</p>
+  <p class="policy-intro">Frugal AI only matters if governments and institutions adopt it. These are the places where the work has fed into AI policy.</p>
   <div class="policy-groups">
     <div class="policy-group">
-      <h3>Internet Access</h3>
-      <span class="pg-tag">Standards and international bodies</span>
-      <ul>
-        <li><strong>Internet standards</strong>Chair of the IRTF GAIA Research Group and member of the Internet Research Steering Group from 2014 to 2018. Author of IETF RFC 7962, RFC 7661 and RFC 5634, and a core contributor to RFC 5348 and RFC 6817.</li>
-        <li><strong>United Nations Foundation</strong>Advisor to the Digital Impact Alliance from 2015 to 2017. Contributed to its reports Connecting the Next Four Billion and Closing the Access Gap.</li>
-        <li><strong>Regulators and international bodies</strong>Co-directed a workshop on new frontiers in the Internet of Things with ITU-D, the Internet Society and the UN Economic Commission for Africa. Presented the public WiFi work to a European Commission workshop in Brussels. The Thai national regulator funded the TV White Space deployment.</li>
-        <li><strong>Reviewing and advising</strong>Reviewer for the US National Science Foundation and the European Commission Horizon 2020 CAPS programme. Member of the Centre for Science and Policy at Cambridge since 2012.</li>
-        <li><strong>Public argument</strong>Wrote in The Conversation on the fairness questions raised by Facebook's free access Internet.</li>
-      </ul>
-    </div>
-    <div class="policy-group">
-      <h3>AI</h3>
+      <h3>AI policy</h3>
       <span class="pg-tag">Governments and institutions</span>
       <ul>
         <li><strong>Government of Tamil Nadu</strong>Work with the state's Minister for AI, IT and Digital Services. The state government draws on these documents in its policy discussions.</li>
@@ -901,24 +894,6 @@
         <li><strong>MeitY consultation on AI regulation</strong>Advised on and co-authored Tamil Nadu's response, answering every question.</li>
         <li><strong>Cabinet Note on the future of work</strong>Advised on and co-authored the Cabinet Note AI and the Future of Work in Tamil Nadu, including the Future of Tamil Nadu with AI.</li>
         <li><strong>Quantum computing</strong>Advised on the plan for the Tamil Nadu Quantum Assembly and wrote a briefing on the state of the art in quantum computing and what it means for Tamil Nadu.</li>
-        <li><strong>Andhra Pradesh</strong>Frugal AI Adoption Labs are being set up under a memorandum of understanding with the Government of Andhra Pradesh.</li>
-        <li><strong>UK and India</strong>Co-authored Minds, Models and Markets, a report on how the UK and India can work together on AI.</li>
-        <li><strong>Purpose bound AI tokens</strong>Proposes that governments subsidise AI use for a defined purpose, such as student learning, through tokens that work only for that purpose.</li>
-        <li><strong>Research community</strong>Program Chair of ACM COMPASS 2026.</li>
-      </ul>
-    </div>
-    <div class="policy-group">
-      <h3>Space Economy</h3>
-      <span class="pg-tag">Regulation and space policy</span>
-      <ul>
-        <li><strong>Large constellations</strong>Crowded Orbits, Fading Skies is a technical policy brief for the US Federal Communications Commission and international regulators on governing mega constellations before harms build up.</li>
-        <li><strong>European Space Agency</strong>Presented anticipatory governance of mega constellations at The Future of Space Policy workshop at the ESA Brussels Office.</li>
-        <li><strong>A cap tied to brightness</strong>A policy paper argues for a ceiling on low Earth orbit satellites linked to how bright they are.</li>
-        <li><strong>United Nations</strong>The UN Office for Outer Space Affairs has offered to collaborate on taking the Initiative's economics and business models into the countries it supports.</li>
-        <li><strong>UK Space Agency</strong>Works with the UK Space Agency on space policy.</li>
-        <li><strong>India and the UK</strong>The India UK Space Dialogue 2027, with the Strategic Research and Growth Foundation, is planned to run through the Initiative.</li>
-        <li><strong>University of Cambridge</strong>Sits on the steering committee of the University's Space Innovation Strategic Research Initiative.</li>
-        <li><strong>Satellite standards</strong>Contributor to ETSI TS 101 545, the DVB-RCS2 specification, and author of IETF RFC 5634.</li>
       </ul>
     </div>
   </div>
